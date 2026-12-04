@@ -6,6 +6,11 @@ A karaoke studio that runs in the browser: load a song, turn on karaoke mode, si
 
 Live: https://dev-app007.github.io/SurSangam/
 
+## What's new (v7)
+- **Weekly singing challenge**: a new theme every week (Kannada classics, rain songs, bhajans, 90s hits and more) on the Feed. Tick "Enter this week's challenge" when posting.
+- **Leaderboards**: this week's challenge ranking (score, then likes), top singers of the last 7 days, and your personal best scores from this device.
+- No database change needed: challenge entries carry a hidden `#SSyyyyWww` tag in the post title.
+
 ## What's new (v6)
 
 - **Recordings are saved on your device.** Takes (and their Studio stems) live in IndexedDB, so they survive closing the tab or app. Storage used is shown in Recordings.

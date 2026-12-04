@@ -150,6 +150,15 @@
       .x-sheet { position: fixed; inset: 0; z-index: 60; background: rgba(10,4,12,.72); display: grid; place-items: end center; }
       .x-sheet[hidden] { display: none; }
       .x-bell, .x-tabs button { position: relative; }
+      .x-ch { background: linear-gradient(135deg, rgba(247,162,27,.18), rgba(224,40,122,.14)); border: 1px solid rgba(247,162,27,.35); }
+      .x-ch-theme { font: var(--type-heading); color: var(--x-saffron); margin: 4px 0; }
+      .x-lb-tabs .x-btn { flex: 1; }
+      .x-lb-r { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.05); border-radius: 14px; padding: 8px 10px; }
+      .x-lb-r.is-me { outline: 2px solid var(--x-saffron); }
+      .x-lb-r img { width: 36px; height: 36px; border-radius: 50%; }
+      .x-lb-n { min-width: 28px; text-align: center; font-weight: 800; }
+      .x-lb-r .x-grow { min-width: 0; } .x-lb-r .x-grow b, .x-lb-r .x-grow small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-lb-s { font-weight: 800; color: var(--x-saffron); white-space: nowrap; }
       .x-bell-n, .x-tab-n { position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #e0287a; color: #fff; font: 700 11px/18px system-ui, sans-serif; font-style: normal; text-align: center; pointer-events: none; }
       .x-tab-n { top: 4px; right: calc(50% - 22px); }
       .x-bell-n[hidden], .x-tab-n[hidden] { display: none; }
@@ -543,6 +552,12 @@
               <div class="x-row"><img id="cmMeAv" class="x-cm-av" alt="" /><b class="x-grow" id="cmMeName"></b><button class="x-btn x-bell" type="button" id="cmBell" aria-label="Notifications">🔔<i class="x-bell-n" id="cmBellN" hidden></i></button><button class="x-btn" type="button" id="cmRefresh" aria-label="Refresh">↻</button></div>
               <div class="x-row"><button class="x-btn x-grow" type="button" id="cmFriends" data-i18n="cmFriends">👥 Friends</button><button class="x-btn x-grow" type="button" id="cmMe" data-i18n="cmMe">⚙ My profile</button><button class="x-btn" type="button" id="cmOut" data-i18n="cmOut">Sign out</button></div>
             </div>
+            <div class="x-card x-ch" id="chCard">
+              <div class="x-row"><h2 class="x-grow" data-i18n="chHead">🏆 This week's challenge</h2><small class="x-muted" id="chLeft"></small></div>
+              <p class="x-ch-theme" id="chTheme"></p>
+              <p class="x-muted" data-i18n="chHint">Sing any song that fits the theme and post it with the challenge box ticked. Highest score wins the week.</p>
+              <div class="x-row"><button class="x-btn is-on x-grow" type="button" id="chSing" data-i18n="chSing">🎤 Sing for it</button><button class="x-btn x-grow" type="button" id="chBoard" data-i18n="chBoard">📊 Leaderboard</button></div>
+            </div>
             <div class="x-recs" id="cmFeed"></div>
             <button class="x-btn" type="button" id="cmMore" hidden data-i18n="cmMore">Load more</button>
           </div>
@@ -550,7 +565,7 @@
 
         <!-- RECORDINGS -->
         <section class="x-view" id="v-recs" aria-label="Recordings">
-          <div class="x-card"><h2 data-i18n="recsHead">This session's recordings</h2><p class="x-muted" data-i18n="recsHint">They're kept in memory only, so save the ones you love before you close this tab.</p><p class="x-muted" id="recUse" hidden></p></div>
+          <div class="x-card"><h2 data-i18n="recsHead">This session's recordings</h2><p class="x-muted" data-i18n="recsHint">They're kept in memory only, so save the ones you love before you close this tab.</p><p class="x-muted" id="recUse" hidden></p><button class="x-btn" type="button" id="recBests" data-i18n="recBests">🏅 My best scores</button></div>
           <div class="x-recs" id="recList"><p class="x-empty">No recordings yet. Tap Start Singing!</p></div>
         </section>
       </main>
@@ -573,6 +588,7 @@
         <select class="x-input" id="poAud"><option value="everyone" data-i18n="audAll">Everyone on SurSangam</option><option value="friends" data-i18n="audFr">Friends only</option><option value="selected" data-i18n="audSel">Selected people</option><option value="private" data-i18n="audMe">Only me</option></select>
         <div id="poPick" class="x-cm-pick" hidden></div>
         <label class="x-switch"><input type="checkbox" id="poCm" checked /> <span data-i18n="cmAllowCm">Allow comments</span></label>
+        <label class="x-switch"><input type="checkbox" id="poCh" /> <span id="poChTx"></span></label>
         <div class="x-meter" id="poBar" hidden><div id="poFill" style="width:0%"></div></div><p class="x-muted" id="poMsg" hidden></p>
         <button class="x-big" type="button" id="poGo" data-i18n="cmPostGo">Post</button>
       </div>
@@ -582,6 +598,18 @@
         <div class="x-row"><h2 class="x-grow" id="ntTitle" data-i18n="ntTitle">🔔 Notifications</h2><button class="x-btn" type="button" id="ntClose" aria-label="Close">✕</button></div>
         <button class="x-btn" type="button" id="ntAlerts" hidden data-i18n="ntAlerts">Turn on alerts on this device</button>
         <div id="ntList" class="x-ad-list"></div>
+      </div>
+    </div>
+    <div class="x-sheet" id="lbSheet" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+      <div class="x-sheet-in">
+        <div class="x-row"><h2 class="x-grow" id="lbTitle" data-i18n="lbTitle">📊 Leaderboard</h2><button class="x-btn" type="button" data-close aria-label="Close">✕</button></div>
+        <div class="x-row x-lb-tabs" role="group" aria-label="Leaderboard">
+          <button class="x-btn is-on" type="button" data-lb="ch" data-i18n="lbCh">🏆 Challenge</button>
+          <button class="x-btn" type="button" data-lb="wk" data-i18n="lbWk">⭐ This week</button>
+          <button class="x-btn" type="button" data-lb="me" data-i18n="lbMe">🏅 My bests</button>
+        </div>
+        <p class="x-muted" id="lbSub"></p>
+        <div id="lbList" class="x-ad-list"></div>
       </div>
     </div>
     <div class="x-sheet" id="frSheet" hidden role="dialog" aria-modal="true" aria-labelledby="frTitle">
@@ -674,6 +702,23 @@
     micBtKeep: { en: "Using the built-in mic so your Bluetooth headphones keep full music quality.", kn: "ನಿಮ್ಮ ಬ್ಲೂಟೂತ್ ಹೆಡ್‌ಫೋನ್‌ನಲ್ಲಿ ಸಂಗೀತ ಪೂರ್ಣ ಗುಣಮಟ್ಟದಲ್ಲಿರಲು ಫೋನ್‌ನ ಒಳಗಿನ ಮೈಕ್ ಬಳಸಲಾಗುತ್ತಿದೆ." },
     recFull: { en: "Storage is full. Save or delete older recordings to keep new ones.", kn: "ಸಂಗ್ರಹಣೆ ತುಂಬಿದೆ. ಹೊಸವನ್ನು ಉಳಿಸಲು ಹಳೆಯ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಿ ಅಥವಾ ಅಳಿಸಿ." },
     recUse: { en: "{n} recordings · {mb} MB used on this device", kn: "{n} ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು · ಈ ಸಾಧನದಲ್ಲಿ {mb} MB ಬಳಕೆ" },
+    chHead: { en: "🏆 This week's challenge", kn: "🏆 ಈ ವಾರದ ಸವಾಲು" },
+    chHint: { en: "Sing any song that fits the theme and post it with the challenge box ticked. Highest score wins the week.", kn: "ವಿಷಯಕ್ಕೆ ಹೊಂದುವ ಯಾವುದೇ ಹಾಡು ಹಾಡಿ, ಸವಾಲು ಆಯ್ಕೆ ಗುರುತಿಸಿ ಪೋಸ್ಟ್ ಮಾಡಿ. ಹೆಚ್ಚು ಅಂಕ ಪಡೆದವರು ಈ ವಾರದ ವಿಜೇತರು." },
+    chSing: { en: "🎤 Sing for it", kn: "🎤 ಹಾಡಿ ಭಾಗವಹಿಸಿ" }, chBoard: { en: "📊 Leaderboard", kn: "📊 ಲೀಡರ್‌ಬೋರ್ಡ್" },
+    chLeft: { en: "{n} days left", kn: "ಇನ್ನು {n} ದಿನ" }, chLast: { en: "Last day!", kn: "ಕೊನೆಯ ದಿನ!" },
+    chGo: { en: "Sing a song that fits “{t}”, then post it with the challenge box ticked.", kn: "“{t}” ಗೆ ಹೊಂದುವ ಹಾಡು ಹಾಡಿ, ನಂತರ ಸವಾಲು ಆಯ್ಕೆ ಗುರುತಿಸಿ ಪೋಸ್ಟ್ ಮಾಡಿ." },
+    chEnter: { en: "Enter this week's challenge: {t}", kn: "ಈ ವಾರದ ಸವಾಲಿಗೆ ಸೇರಿಸಿ: {t}" },
+    chBadge: { en: "🏆 Challenge", kn: "🏆 ಸವಾಲು" },
+    recBests: { en: "🏅 My best scores", kn: "🏅 ನನ್ನ ಅತ್ಯುತ್ತಮ ಅಂಕಗಳು" },
+    lbTitle: { en: "📊 Leaderboard", kn: "📊 ಲೀಡರ್‌ಬೋರ್ಡ್" }, lbCh: { en: "🏆 Challenge", kn: "🏆 ಸವಾಲು" }, lbWk: { en: "⭐ This week", kn: "⭐ ಈ ವಾರ" }, lbMe: { en: "🏅 My bests", kn: "🏅 ನನ್ನವು" },
+    lbChSub: { en: "Challenge: {t}. Ranked by score, then likes.", kn: "ಸವಾಲು: {t}. ಅಂಕ, ನಂತರ ಇಷ್ಟಗಳ ಪ್ರಕಾರ." },
+    lbWkSub: { en: "Top singers from the last 7 days, by their best score.", kn: "ಕಳೆದ 7 ದಿನಗಳ ಅತ್ಯುತ್ತಮ ಗಾಯಕರು, ಅವರ ಉತ್ತಮ ಅಂಕದ ಪ್ರಕಾರ." },
+    lbMeSub: { en: "Your highest-scoring takes saved on this device.", kn: "ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಿದ ನಿಮ್ಮ ಅತಿ ಹೆಚ್ಚು ಅಂಕದ ಹಾಡುಗಳು." },
+    lbNoCh: { en: "No entries yet. Be the first to sing for this challenge!", kn: "ಇನ್ನೂ ಯಾರೂ ಭಾಗವಹಿಸಿಲ್ಲ. ಮೊದಲಿಗರಾಗಿ!" },
+    lbNoWk: { en: "No scored songs posted this week yet.", kn: "ಈ ವಾರ ಇನ್ನೂ ಅಂಕದ ಹಾಡುಗಳು ಪೋಸ್ಟ್ ಆಗಿಲ್ಲ." },
+    lbNoMe: { en: "No scored takes yet. Sing a song with lyrics to get a score.", kn: "ಇನ್ನೂ ಅಂಕದ ಹಾಡುಗಳಿಲ್ಲ. ಅಂಕ ಪಡೆಯಲು ಸಾಹಿತ್ಯದೊಂದಿಗೆ ಹಾಡಿ." },
+    lbSignIn: { en: "Sign in on the Feed tab to see the community leaderboard.", kn: "ಸಮುದಾಯ ಲೀಡರ್‌ಬೋರ್ಡ್ ನೋಡಲು ಫೀಡ್‌ನಲ್ಲಿ ಸೈನ್ ಇನ್ ಮಾಡಿ." },
+    lbSongs: { en: "{n} songs", kn: "{n} ಹಾಡುಗಳು" }, lbYou: { en: "You", kn: "ನೀವು" },
     ntTitle: { en: "🔔 Notifications", kn: "🔔 ಅಧಿಸೂಚನೆಗಳು" }, ntAlerts: { en: "Turn on alerts on this device", kn: "ಈ ಸಾಧನದಲ್ಲಿ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಆನ್ ಮಾಡಿ" },
     ntSinger: { en: "A singer", kn: "ಒಬ್ಬ ಗಾಯಕ" },
     ntLike: { en: "{n} liked your song “{t}”", kn: "{n} ನಿಮ್ಮ ಹಾಡು “{t}” ಇಷ್ಟಪಟ್ಟಿದ್ದಾರೆ" },
@@ -2719,8 +2764,9 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     var h = cmEl("div", "x-post-h"), im = cmEl("img", "x-cm-av"); im.src = cmAv(pr.avatar_url); im.alt = "";
     var who = cmEl("div", "x-grow"); who.appendChild(cmEl("b", "", pr.name || L("Member"))); who.appendChild(cmEl("small", "", cmWhen(p.created_at) + " · " + L(I18N["aud_" + p.audience].en)));
     h.append(im, who);
-    var t = cmEl("h3", "", p.title);
+    var t = cmEl("h3", "", chStrip(p.title));
     if (p.score) t.appendChild(cmEl("span", "x-badge", "♪ " + p.score));
+    if (chIsEntry(p.title)) t.appendChild(cmEl("span", "x-badge", L("🏆 Challenge")));
     var v = document.createElement("video"); v.className = "x-vid"; v.controls = true; v.playsInline = true; v.preload = "metadata"; if (url) v.src = url;
     var nl = (p.likes && p.likes[0] && p.likes[0].count) || 0, nc = (p.comments && p.comments[0] && p.comments[0].count) || 0;
     var row = cmEl("div", "x-row");
@@ -2739,7 +2785,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     var cms = cmEl("div", "x-cms"); cms.hidden = true;
     cb.addEventListener("click", function () { cms.hidden = !cms.hidden; if (!cms.hidden) cmComments(p, cms, cb); });
     var wa = cmEl("button", "x-btn x-wa", "WhatsApp"); wa.type = "button";
-    wa.addEventListener("click", function () { window.open("https://wa.me/?text=" + encodeURIComponent(L("I sang {t} on SurSangam 🎤", { t: p.title }) + " " + cmBack()), "_blank", "noopener"); });
+    wa.addEventListener("click", function () { window.open("https://wa.me/?text=" + encodeURIComponent(L("I sang {t} on SurSangam 🎤", { t: chStrip(p.title) }) + " " + cmBack()), "_blank", "noopener"); });
     row.append(lb, cb, wa);
     if (p.user_id === CM.user.id) {
       var del = cmEl("button", "x-btn", "🗑"); del.type = "button"; del.setAttribute("aria-label", L("Delete"));
@@ -2779,7 +2825,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   }
 
   // ---------- Posting a take ----------
-  document.querySelectorAll("#postSheet [data-close], #frSheet [data-close], #meSheet [data-close]").forEach(function (b) { b.addEventListener("click", function () { b.closest(".x-sheet").hidden = true; }); });
+  document.querySelectorAll("#postSheet [data-close], #frSheet [data-close], #meSheet [data-close], #lbSheet [data-close]").forEach(function (b) { b.addEventListener("click", function () { b.closest(".x-sheet").hidden = true; }); });
   ["postSheet", "frSheet", "meSheet"].forEach(function (id) { $(id).addEventListener("click", function (e) { if (e.target === this && !CM.busy) this.hidden = true; }); });
   $("postBtn").addEventListener("click", function () { if (S.lastTake) cmPostTake(S.lastTake); else toast("Record a take first, then share it."); });
   function cmPostTake(t) {
@@ -2787,6 +2833,77 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
       if (r.data.session) { cmSession(r.data.session); cmOpenPost(t); }
       else { CM.take = t; go("feed"); toast(L("Sign in to post your song.")); }
     }).catch(function () { toast(L("Can't reach SurSangam right now. Check your internet.")); });
+  }
+  // ---------- Weekly challenge + leaderboard (v7; no schema change: entries carry a #SSyyyyWww tag in the title) ----------
+  var CH_THEMES = [
+    ["Old Kannada film classics", "ಹಳೆಯ ಕನ್ನಡ ಚಿತ್ರಗೀತೆಗಳು"], ["Songs of the rain", "ಮಳೆಯ ಹಾಡುಗಳು"], ["Devotional and bhajans", "ಭಕ್ತಿಗೀತೆ ಮತ್ತು ಭಜನೆ"],
+    ["Love duets (sing either part)", "ಪ್ರೇಮ ಯುಗಳಗೀತೆ (ಯಾವುದೇ ಭಾಗ)"], ["Hits from the 90s", "90ರ ದಶಕದ ಹಿಟ್‌ಗಳು"], ["Lullabies and family songs", "ಜೋಗುಳ ಮತ್ತು ಕುಟುಂಬದ ಹಾಡುಗಳು"],
+    ["Bhavageethe and folk", "ಭಾವಗೀತೆ ಮತ್ತು ಜಾನಪದ"], ["Hindi evergreens", "ಹಿಂದಿ ಸದಾಬಹಾರ್ ಗೀತೆಗಳು"], ["Songs that make you dance", "ಕುಣಿಸುವ ಹಾಡುಗಳು"],
+    ["Patriotic songs", "ದೇಶಭಕ್ತಿ ಗೀತೆಗಳು"], ["Sad songs, sung with feeling", "ಭಾವಪೂರ್ಣ ವಿರಹ ಗೀತೆಗಳು"], ["Your favourite song ever", "ನಿಮ್ಮ ಅತ್ಯಂತ ಪ್ರಿಯ ಹಾಡು"]
+  ];
+  function chWeek(d) { // ISO week, local time
+    d = new Date(d || Date.now()); var t = new Date(d.getFullYear(), d.getMonth(), d.getDate()), dn = (t.getDay() + 6) % 7;
+    t.setDate(t.getDate() - dn + 3); var y = t.getFullYear(), j = new Date(y, 0, 4);
+    var w = 1 + Math.round(((t - j) / 864e5 - 3 + ((j.getDay() + 6) % 7)) / 7);
+    var left = 7 - dn; return { y: y, w: w, tag: "#SS" + y + "W" + (w < 10 ? "0" : "") + w, left: left };
+  }
+  function chTheme(c) { var th = CH_THEMES[(c.y * 53 + c.w) % CH_THEMES.length]; return LANG === "kn" ? th[1] : th[0]; }
+  function chStrip(t) { return String(t || "").replace(/\s*#SS\d{4}W\d{2}\b/g, "").trim(); }
+  function chIsEntry(t) { return /#SS\d{4}W\d{2}\b/.test(t || ""); }
+  function chRender() {
+    var c = chWeek(); $("chTheme").textContent = chTheme(c);
+    if (c.left <= 1) tx($("chLeft"), "Last day!"); else tx($("chLeft"), "{n} days left", { n: c.left });
+  }
+  chRender();
+  document.querySelectorAll("[data-lang]").forEach(function (b) { b.addEventListener("click", chRender); });
+  $("chSing").addEventListener("click", function () { S.chOn = true; go("sing"); try { ensureCtx(); } catch (e) {} toast(L("Sing a song that fits “{t}”, then post it with the challenge box ticked.", { t: chTheme(chWeek()) })); });
+  $("chBoard").addEventListener("click", function () { lbOpen("ch"); });
+  $("recBests").addEventListener("click", function () { lbOpen(CM.user ? "me" : "me"); });
+  document.querySelectorAll("[data-lb]").forEach(function (b) { b.addEventListener("click", function () { lbOpen(b.dataset.lb); }); });
+  var LB = { tab: "ch", seq: 0 };
+  function lbRow(rank, av, name, sub, score, me) {
+    var r = cmEl("div", "x-lb-r" + (me ? " is-me" : ""));
+    r.appendChild(cmEl("span", "x-lb-n", rank <= 3 ? ["🥇", "🥈", "🥉"][rank - 1] : String(rank)));
+    if (av !== false) { var im = cmEl("img"); im.src = cmAv(av); im.alt = ""; r.appendChild(im); }
+    var g = cmEl("div", "x-grow"); g.append(cmEl("b", "", name), cmEl("small", "x-muted", sub)); r.appendChild(g);
+    r.appendChild(cmEl("span", "x-lb-s", score)); return r;
+  }
+  async function lbOpen(tab) {
+    LB.tab = tab; var my = ++LB.seq;
+    $("lbSheet").hidden = false;
+    document.querySelectorAll("[data-lb]").forEach(function (b) { b.classList.toggle("is-on", b.dataset.lb === tab); });
+    var box = $("lbList"), sub = $("lbSub"); box.innerHTML = "";
+    function empty(en) { box.appendChild(cmEl("p", "x-empty", L(en))); }
+    if (tab === "me") {
+      tx(sub, "Your highest-scoring takes saved on this device.");
+      var best = S.takes.filter(function (t) { return t.score && t.score.score != null; }).sort(function (a, b) { return b.score.score - a.score.score; }).slice(0, 10);
+      if (!best.length) return empty("No scored takes yet. Sing a song with lyrics to get a score.");
+      best.forEach(function (t, i) { box.appendChild(lbRow(i + 1, false, chStrip(t.title || t.name || "Song"), (t.at ? t.at.toLocaleDateString([], { day: "numeric", month: "short" }) : "") + " · " + fmt(t.secs || 0) + (t.score.practice ? " · " + L("Practice score") : ""), "♪ " + t.score.score + " " + (t.score.grade || ""), false)); });
+      return;
+    }
+    if (!CM.user) { sub.textContent = ""; return empty("Sign in on the Feed tab to see the community leaderboard."); }
+    var c = chWeek();
+    try {
+      if (tab === "ch") {
+        tx(sub, "Challenge: {t}. Ranked by score, then likes.", { t: chTheme(c) });
+        var r = await CM.sb.from("posts").select("id,title,score,user_id,created_at,profiles!posts_user_id_fkey(name,avatar_url),likes(count)").ilike("title", "%" + c.tag + "%").limit(200);
+        if (r.error) throw r.error; if (my !== LB.seq) return;
+        var rows = (r.data || []).map(function (p) { return { p: p, lk: (p.likes && p.likes[0] && p.likes[0].count) || 0 }; });
+        rows.sort(function (a, b) { return ((b.p.score || 0) - (a.p.score || 0)) || (b.lk - a.lk); });
+        if (!rows.length) return empty("No entries yet. Be the first to sing for this challenge!");
+        rows.slice(0, 25).forEach(function (x, i) { var pr = x.p.profiles || {}, me = x.p.user_id === CM.user.id; box.appendChild(lbRow(i + 1, pr.avatar_url, (me ? L("You") + " · " : "") + (pr.name || L("Member")), chStrip(x.p.title) + " · ❤️ " + x.lk, x.p.score != null ? "♪ " + x.p.score : "–", me)); });
+      } else {
+        tx(sub, "Top singers from the last 7 days, by their best score.");
+        var since = new Date(Date.now() - 7 * 864e5).toISOString();
+        var q = await CM.sb.from("posts").select("id,score,user_id,profiles!posts_user_id_fkey(name,avatar_url),likes(count)").gte("created_at", since).not("score", "is", null).limit(500);
+        if (q.error) throw q.error; if (my !== LB.seq) return;
+        var by = {};
+        (q.data || []).forEach(function (p) { var u = by[p.user_id] || (by[p.user_id] = { id: p.user_id, pr: p.profiles || {}, best: 0, n: 0, lk: 0 }); u.best = Math.max(u.best, p.score || 0); u.n++; u.lk += (p.likes && p.likes[0] && p.likes[0].count) || 0; });
+        var list = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return (b.best - a.best) || (b.lk - a.lk) || (b.n - a.n); });
+        if (!list.length) return empty("No scored songs posted this week yet.");
+        list.slice(0, 25).forEach(function (u, i) { var me = u.id === CM.user.id; box.appendChild(lbRow(i + 1, u.pr.avatar_url, (me ? L("You") + " · " : "") + (u.pr.name || L("Member")), L("{n} songs", { n: u.n }) + " · ❤️ " + u.lk, "♪ " + u.best, me)); });
+      }
+    } catch (e) { if (my === LB.seq) cmErr(e); }
   }
   async function cmFriendsList() {
     var r = await CM.sb.from("friendships").select("requester,addressee,status").eq("status", "accepted");
@@ -2796,7 +2913,8 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     return q.data || [];
   }
   async function cmOpenPost(t) {
-    CM.postTake = t; $("poName").value = (t.title || "").slice(0, 120); $("poAud").value = "everyone"; $("poCm").checked = true;
+    CM.postTake = t; $("poName").value = chStrip(t.title || "").slice(0, 120); $("poAud").value = "everyone"; $("poCm").checked = true;
+    tx($("poChTx"), "Enter this week's challenge: {t}", { t: chTheme(chWeek()) }); $("poCh").checked = !!S.chOn;
     $("poPick").hidden = true; $("poBar").hidden = true; $("poMsg").hidden = true; $("poGo").disabled = false; $("postSheet").hidden = false;
     try { CM.friends = await cmFriendsList(); } catch (e) { CM.friends = []; }
   }
@@ -2833,7 +2951,8 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   }
   $("poGo").addEventListener("click", async function () {
     var t = CM.postTake; if (!t || !CM.user) return;
-    var title = $("poName").value.trim() || t.title || "Song", aud = $("poAud").value, picks = [];
+    var title = chStrip($("poName").value.trim() || t.title || "Song"), aud = $("poAud").value, picks = [];
+    if ($("poCh").checked) { var tag = chWeek().tag; title = title.slice(0, 119 - tag.length) + " " + tag; }
     if (aud === "selected") { picks = [].map.call(document.querySelectorAll("#poPick input:checked"), function (c) { return c.value; }); if (!picks.length) return toast(L("Pick at least one friend.")); }
     this.disabled = true; CM.busy = true;
     try {
@@ -2849,6 +2968,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
       var ins = await CM.sb.from("posts").insert({ id: pid, title: title.slice(0, 120), video_path: path, secs: Math.round(t.secs || 0), score: t.score ? t.score.score : null, audience: aud, comments_on: $("poCm").checked });
       if (ins.error) { await CM.sb.storage.from("videos").remove([path]); throw ins.error; }
       if (picks.length) { var pv = await CM.sb.from("post_viewers").insert(picks.map(function (u) { return { post_id: pid, user_id: u }; })); if (pv.error) throw pv.error; }
+      if ($("poCh").checked) S.chOn = false;
       cmProg(1, "Posted! 🎉"); toast(L("Posted! 🎉"));
       setTimeout(function () { $("postSheet").hidden = true; go("feed"); cmLoad(true); }, 700);
     } catch (e) { cmErr(e); $("poBar").hidden = true; }
@@ -2976,7 +3096,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     NT.busy = false;
   }
   function ntText(i) {
-    var n = i.p.name || L("A singer"), title = i.post ? i.post.title : "";
+    var n = i.p.name || L("A singer"), title = i.post ? chStrip(i.post.title) : "";
     if (i.k === "like") return L("{n} liked your song “{t}”", { n: n, t: title });
     if (i.k === "cm") return L("{n} commented on “{t}”: {b}", { n: n, t: title, b: (i.body || "").slice(0, 80) });
     return L("{n} sent you a friend request", { n: n });
