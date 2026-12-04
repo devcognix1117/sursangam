@@ -399,6 +399,18 @@
         #v-sing .x-sr > #duetBar, #v-sing .x-sr > #recCard, #v-sing .x-sr > #resultCard, #v-sing .x-sr > #edCard, #v-sing .x-sr > .x-card:last-child { grid-column: 1 / -1; }
         #v-sing #duetBar { order: -2; }
       }
+      /* ===== v9 live presence ===== */
+      .x-live { margin-left: 8px; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(61,255,158,.35); background: rgba(61,255,158,.10); color: #c9ffe4; font: 600 12px/1 var(--x-ui); cursor: pointer; white-space: nowrap; transition: transform .2s, background .2s; }
+      .x-live:hover { transform: translateY(-1px); background: rgba(61,255,158,.18); }
+      .x-live i { width: 8px; height: 8px; border-radius: 50%; background: #3dff9e; box-shadow: 0 0 0 0 rgba(61,255,158,.7); animation: x-live-ping 1.8s infinite; }
+      @keyframes x-live-ping { 0% { box-shadow: 0 0 0 0 rgba(61,255,158,.7); } 80%, 100% { box-shadow: 0 0 0 10px rgba(61,255,158,0); } }
+      .x-top .x-live + .x-pbtn { margin-left: 8px; }
+      @media (max-width: 420px) { .x-top > span { display: none; } .x-top .x-live { margin-left: auto; } }
+      .x-lv-u { position: relative; }
+      .x-lv-u .x-lv-dot { position: absolute; left: 38px; top: 36px; width: 11px; height: 11px; border-radius: 50%; background: #3dff9e; border: 2px solid #0e0e16; }
+      .x-lv-u small { display: block; font-size: 12px; color: var(--x-dim); font-weight: 500; }
+      .x-lv-tag { font-size: 11px; padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,.07); white-space: nowrap; }
+      .x-lv-av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg,#7c5cff,#ff4d8d); font-weight: 700; flex: none; }
     </style>
   </head>
   <body>
@@ -406,6 +418,7 @@
     <div class="page" id="top">
       <main class="main x-app">
         <div class="x-top"><img id="logoImg" src="logo.png" alt="SurSangam logo" /><b>SurSangam</b><span>Where voices meet</span>
+          <button type="button" class="x-live" id="liveBtn" hidden aria-label="People live now"><i></i><b id="liveN">1</b>&nbsp;live</button>
           <button type="button" class="x-pbtn" id="profBtn" aria-label="Profile"><span id="profAv">👤</span></button>
           </div>
 
@@ -782,6 +795,13 @@
         <div id="ntList" class="x-ad-list"></div>
       </div>
     </div>
+    <div class="x-sheet" id="lvSheet" hidden role="dialog" aria-modal="true" aria-labelledby="lvTitle">
+      <div class="x-sheet-in">
+        <div class="x-row"><h2 class="x-grow" id="lvTitle">🟢 Live now</h2><button class="x-btn" type="button" data-close aria-label="Close">✕</button></div>
+        <p class="x-muted" id="lvSub"></p>
+        <div class="x-ad-list" id="lvList"></div>
+      </div>
+    </div>
     <div class="x-sheet" id="lbSheet" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
       <div class="x-sheet-in">
         <div class="x-row"><h2 class="x-grow" id="lbTitle" data-i18n="lbTitle">📊 Leaderboard</h2><button class="x-btn" type="button" data-close aria-label="Close">✕</button></div>
@@ -820,6 +840,12 @@
         <div id="adBody" hidden>
           <h3 data-i18n="adDash">Dashboard</h3>
           <div class="x-ad-stats" id="adStats"></div>
+          <h3>🟢 Live now <span class="x-muted" id="adLiveN"></span></h3>
+          <div id="adLive" class="x-ad-list"></div>
+          <h3>👣 Visitors</h3>
+          <div class="x-row"><select class="x-input x-grow" id="adVisDays" aria-label="Period"><option value="1">Last 24 hours</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select><button class="x-btn is-on" type="button" id="adVisLoad">Load</button><button class="x-btn" type="button" id="adVisKey" title="Change server admin key">🔑</button></div>
+          <div class="x-ad-stats" id="adVisStats"></div>
+          <div id="adVis" class="x-ad-list"></div>
           <h3 data-i18n="adUsers">Profiles</h3>
           <div id="adUsersList" class="x-ad-list"></div>
           <h3 data-i18n="adFeat">Features</h3>
@@ -1134,6 +1160,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     document.querySelectorAll(".x-view").forEach(function (v) { v.classList.toggle("is-on", v.id === "v-" + name); });
     document.querySelectorAll(".x-tabs button").forEach(function (b) { b.classList.toggle("is-on", b.dataset.go === name); });
     try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+    try { LV.view = name; lvTrack(); } catch (e) {}
   }
   document.querySelectorAll("[data-go]").forEach(function (b) {
     b.addEventListener("click", function () { go(b.dataset.go); if (b.dataset.go === "sing") ensureCtx(); });
@@ -2823,16 +2850,97 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     document.querySelectorAll("[data-feat]").forEach(function (c) { c.checked = ADM.set.feat[c.dataset.feat] !== false; });
     $("adMaxLen").value = String(ADM.set.maxLen || 0); $("adLangSel").value = ADM.set.lang || "";
   }
+  // ---------- v9 Live presence + visitor log ----------
+  var LV = { ch: null, list: [], view: "home", since: Date.now(), vid: "", t: 0 };
+  try { LV.vid = localStorage.getItem("ss-vid") || ""; if (!LV.vid) { LV.vid = "v" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("ss-vid", LV.vid); } } catch (e) { LV.vid = "v" + Math.random().toString(36).slice(2, 12); }
+  var LV_VIEW = { home: "🏠 Home", feed: "🌐 Feed", sing: "🎤 Singing", duet: "👥 Duet", recs: "🎬 Recordings", anta: "🎲 Antakshari" };
+  function lvDev() {
+    var u = navigator.userAgent || "", os = /iPhone|iPad|iPod/.test(u) ? "iPhone" : /Android/.test(u) ? "Android" : /Windows/.test(u) ? "Windows" : /Mac OS/.test(u) ? "Mac" : /Linux/.test(u) ? "Linux" : "Device";
+    var br = /Edg\//.test(u) ? "Edge" : /SamsungBrowser/.test(u) ? "Samsung" : /CriOS|Chrome\//.test(u) ? "Chrome" : /FxiOS|Firefox/.test(u) ? "Firefox" : /Safari/.test(u) ? "Safari" : "Browser";
+    return os + " · " + br + (matchMedia("(display-mode: standalone)").matches ? " · app" : "");
+  }
+  function lvName() { return (CM.me && CM.me.name) || (PF.cur && PF.cur.name) || "Guest"; }
+  function lvMeta() { return { vid: LV.vid, uid: (CM.user && CM.user.id) || null, name: lvName(), member: !!(CM.user && CM.me), av: (CM.me && CM.me.avatar_url) || null, view: LV.view, dev: lvDev(), at: LV.since }; }
+  function lvTrack() { clearTimeout(LV.t); LV.t = setTimeout(function () { if (LV.ch) try { LV.ch.track(lvMeta()); } catch (e) {} }, 400); }
+  function lvLog() { if (!CM.sb) return; try { CM.sb.rpc("ss_log_visit", { p_vid: LV.vid, p_name: lvName(), p_device: lvDev() }).then(function () {}, function () {}); } catch (e) {} }
+  function lvAgo(t) { var s = Math.max(0, (Date.now() - new Date(t).getTime()) / 1000); return s < 60 ? "just now" : s < 3600 ? Math.round(s / 60) + " min ago" : s < 86400 ? Math.round(s / 3600) + " h ago" : Math.round(s / 86400) + " d ago"; }
+  function lvFor(t) { var m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just joined" : m < 60 ? m + " min" : Math.floor(m / 60) + " h " + (m % 60) + " min"; }
+  function lvRow(p, admin) {
+    var r = document.createElement("div"); r.className = "x-ad-u x-lv-u";
+    if (p.av) { var im = document.createElement("img"); im.src = p.av; im.alt = ""; r.appendChild(im); } else { var a = document.createElement("span"); a.className = "x-lv-av"; a.textContent = (p.name || "G").slice(0, 1).toUpperCase(); r.appendChild(a); }
+    var dot = document.createElement("i"); dot.className = "x-lv-dot"; r.appendChild(dot);
+    var nm = document.createElement("b"); nm.textContent = (p.name || "Guest") + (p.vid === LV.vid ? " (you)" : "");
+    var sm = document.createElement("small"); sm.textContent = admin ? (p.dev || "") + " · " + lvFor(p.at || Date.now()) + (p.member ? " · member" : " · guest") : lvFor(p.at || Date.now()); nm.appendChild(sm);
+    var tg = document.createElement("span"); tg.className = "x-lv-tag"; tg.textContent = LV_VIEW[p.view] || "🏠 Home";
+    r.appendChild(nm); r.appendChild(tg); return r;
+  }
+  function lvRender() {
+    var n = LV.list.length; $("liveN").textContent = n; $("liveBtn").hidden = !n;
+    if (!$("lvSheet").hidden) {
+      var mem = LV.list.filter(function (p) { return p.member || p.vid === LV.vid; }), guests = n - mem.length, box = $("lvList"); box.innerHTML = "";
+      $("lvSub").textContent = n + (n === 1 ? " person" : " people") + " on SurSangam right now" + (guests ? " · " + guests + (guests === 1 ? " guest" : " guests") : "");
+      mem.sort(function (a, b) { return (b.view === "sing") - (a.view === "sing") || a.at - b.at; }).forEach(function (p) { box.appendChild(lvRow(p, false)); });
+    }
+    if (!$("adSheet").hidden && ADM.ok) lvAdminLive();
+  }
+  function lvAdminLive() {
+    var box = $("adLive"); if (!box) return; box.innerHTML = ""; $("adLiveN").textContent = "(" + LV.list.length + ")";
+    if (!LV.ch) { var p0 = document.createElement("p"); p0.className = "x-muted"; p0.textContent = "Connecting…"; box.appendChild(p0); return; }
+    LV.list.slice().sort(function (a, b) { return a.at - b.at; }).forEach(function (p) { box.appendChild(lvRow(p, true)); });
+  }
+  async function lvStart() {
+    try { await cmClient(); } catch (e) { return; }
+    var ch = CM.sb.channel("ss-live", { config: { presence: { key: LV.vid } } });
+    ch.on("presence", { event: "sync" }, function () {
+      var st = ch.presenceState(), seen = {}; LV.list = [];
+      Object.keys(st).forEach(function (k) { var m = st[k] && st[k][st[k].length - 1]; if (m && !seen[m.vid || k]) { seen[m.vid || k] = 1; LV.list.push(m); } });
+      lvRender();
+    });
+    ch.subscribe(function (s) { if (s === "SUBSCRIBED") { LV.ch = ch; lvTrack(); } });
+    lvLog();
+    document.addEventListener("visibilitychange", function () { if (!LV.ch) return; if (document.hidden) { LV.hideT = setTimeout(function () { try { LV.ch.untrack(); } catch (e) {} }, 60000); } else { clearTimeout(LV.hideT); lvTrack(); } });
+  }
+  setTimeout(lvStart, 2500);
+  $("liveBtn").addEventListener("click", function () { $("lvSheet").hidden = false; lvRender(); });
+  // Admin: visitor log (needs supabase/presence.sql and the server admin key)
+  function lvKey(ask) { var k = ""; try { k = localStorage.getItem("ss-adkey") || ""; } catch (e) {} if (!k || ask) { k = prompt("Server admin key (the one you set in presence.sql)") || ""; if (k) try { localStorage.setItem("ss-adkey", k); } catch (e) {} } return k; }
+  async function lvVisits(ask) {
+    var key = lvKey(ask); if (!key) return;
+    var box = $("adVis"), st = $("adVisStats"); box.innerHTML = '<p class="x-muted">Loading…</p>'; st.innerHTML = "";
+    try {
+      await cmClient(); var days = +$("adVisDays").value || 7;
+      var r = await CM.sb.rpc("ss_admin_visits", { p_key: key, p_days: days });
+      if (r.error) throw r.error;
+      var rows = r.data || [], dayMs = 86400000, now = Date.now();
+      var today = rows.filter(function (v) { return now - new Date(v.last_seen) < dayMs; }).length, mem = rows.filter(function (v) { return v.signed_in; }).length, tv = rows.reduce(function (a, v) { return a + (v.visits || 0); }, 0);
+      [[rows.length, "Visitors"], [today, "Last 24 h"], [mem, "Members"], [rows.length - mem, "Guests"], [tv, "Total visits"], [LV.list.length, "Live now"]].forEach(function (c) { var d = document.createElement("div"); d.className = "x-ad-stat"; var b = document.createElement("b"); b.textContent = c[0]; var sp = document.createElement("span"); sp.textContent = c[1]; d.appendChild(b); d.appendChild(sp); st.appendChild(d); });
+      box.innerHTML = "";
+      if (!rows.length) { box.innerHTML = '<p class="x-muted">No visitors in this period yet.</p>'; return; }
+      rows.forEach(function (v) {
+        var r2 = document.createElement("div"); r2.className = "x-ad-u x-lv-u"; var a = document.createElement("span"); a.className = "x-lv-av"; a.textContent = (v.name || "G").slice(0, 1).toUpperCase(); r2.appendChild(a);
+        var nm = document.createElement("b"); nm.textContent = (v.name || "Guest") + (v.signed_in || !v.name || v.name === "Guest" ? "" : " · guest"); var sm = document.createElement("small"); sm.textContent = (v.device || "") + " · first " + new Date(v.first_seen).toLocaleDateString(); nm.appendChild(sm);
+        var tg = document.createElement("span"); tg.className = "x-lv-tag"; tg.textContent = lvAgo(v.last_seen) + " · " + v.visits + "×";
+        r2.appendChild(nm); r2.appendChild(tg); box.appendChild(r2);
+      });
+    } catch (e) {
+      var msg = (e && e.message) || String(e);
+      if (/bad admin key/i.test(msg)) { try { localStorage.removeItem("ss-adkey"); } catch (x) {} box.innerHTML = '<p class="x-muted">Wrong server admin key. Tap Load to try again.</p>'; }
+      else if (/ss_admin_visits|function|schema cache/i.test(msg)) box.innerHTML = '<p class="x-muted">Visitor log isn\'t set up on the server yet. Run supabase/presence.sql in Supabase → SQL Editor.</p>';
+      else box.innerHTML = '<p class="x-muted">Could not load visitors: ' + msg.replace(/[<>&]/g, "") + '</p>';
+    }
+  }
+  $("adVisLoad").addEventListener("click", function () { lvVisits(false); });
+  $("adVisKey").addEventListener("click", function () { lvVisits(true); });
   function adOpenSheet() {
     pfClose(); $("adSheet").hidden = false; $("adPin").value = "";
-    if (ADM.ok) { $("adLock").hidden = true; $("adBody").hidden = false; return adRender(); }
+    if (ADM.ok) { $("adLock").hidden = true; $("adBody").hidden = false; adRender(); try { lvAdminLive(); } catch (e) {} return; }
     $("adLock").hidden = false; $("adBody").hidden = true; tx($("adLockMsg"), ADM.set.pin ? "Enter the admin PIN." : "Create a 6-digit admin PIN to protect these settings."); $("adPin").focus();
   }
   $("adGo").addEventListener("click", async function () {
     var v = $("adPin").value.trim(); if (!/^\d{6}$/.test(v)) return toast(L("The admin PIN must be 6 digits."));
     var h = await pfHash("admin|" + v);
     if (!ADM.set.pin) { ADM.set.pin = h; adSave(); } else if (h !== ADM.set.pin) return toast(L("Wrong PIN. Try again."));
-    ADM.ok = true; $("adLock").hidden = true; $("adBody").hidden = false; adRender();
+    ADM.ok = true; $("adLock").hidden = true; $("adBody").hidden = false; adRender(); try { lvAdminLive(); } catch (e) {}
   });
   $("adPin").addEventListener("keydown", function (e) { if (e.key === "Enter") $("adGo").click(); });
   $("adOpen").addEventListener("click", adOpenSheet);
@@ -2898,6 +3006,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     if (CM.me) { $("cmMeAv").src = cmAv(CM.me.avatar_url); $("cmMeName").textContent = CM.me.name; }
     if (/[?&]code=/.test(location.search)) try { history.replaceState(null, "", cmBack()); go("feed"); } catch (e) {}
     cmLoad(true); ntStart();
+    try { lvTrack(); lvLog(); } catch (e) {}
     if (CM.take) { var t = CM.take; CM.take = null; cmOpenPost(t); }
   }
   // Start the client right away when returning from a sign-in, or when a session was saved earlier.
@@ -3007,7 +3116,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   }
 
   // ---------- Posting a take ----------
-  document.querySelectorAll("#postSheet [data-close], #frSheet [data-close], #meSheet [data-close], #lbSheet [data-close]").forEach(function (b) { b.addEventListener("click", function () { b.closest(".x-sheet").hidden = true; }); });
+  document.querySelectorAll("#postSheet [data-close], #frSheet [data-close], #meSheet [data-close], #lbSheet [data-close], #lvSheet [data-close]").forEach(function (b) { b.addEventListener("click", function () { b.closest(".x-sheet").hidden = true; }); });
   ["postSheet", "frSheet", "meSheet"].forEach(function (id) { $(id).addEventListener("click", function (e) { if (e.target === this && !CM.busy) this.hidden = true; }); });
   $("postBtn").addEventListener("click", function () { if (S.lastTake) cmPostTake(S.lastTake); else toast("Record a take first, then share it."); });
   function cmPostTake(t) {
