@@ -1,5 +1,5 @@
 // SurSangam service worker: cache the app shell so it opens fast and offline.
-const CACHE = 'sursangam-v9-1';
+const CACHE = 'sursangam-v9-2';
 const SHELL = ['./', './index.html', './logo.png', './hark.css', './hark-hero.css', './hark.js', './supabase.js', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

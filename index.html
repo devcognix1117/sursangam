@@ -2056,7 +2056,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     if (Y.on) { try { song.pause(); } catch (e) {} Y.fileTitle = S.songTitle; if (Y.title) S.songTitle = Y.title; }
     else { try { if (Y.player && Y.player.pauseVideo) Y.player.pauseVideo(); } catch (e) {} S.songTitle = Y.fileTitle; }
   }
-  document.querySelectorAll("[data-src]").forEach(function (b) { b.addEventListener("click", function () { setSrc(b.dataset.src); }); });
+  document.querySelectorAll("[data-src]").forEach(function (b) { b.addEventListener("click", function () { var busy = S.recording || S.counting; setSrc(b.dataset.src); if (!busy && b.dataset.src === "yt") window.open("https://www.youtube.com/results?search_query=karaoke+with+lyrics", "_blank", "noopener"); }); });
   ["q1", "q2", "q3", "q4", "q5", "q6"].forEach(function (k) {
     var b = document.createElement("button"); b.type = "button"; b.className = "x-btn"; b.dataset.i18n = k; b.textContent = I18N[k][LANG];
     b.addEventListener("click", function () { $("ytQuery").value = I18N[k].en; ytSearch(I18N[k].en); });
