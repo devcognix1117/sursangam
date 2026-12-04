@@ -1178,7 +1178,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
         A.meter = c.createAnalyser(); A.meter.fftSize = 1024;      // mic + music, for loudness
         A.musicGain = c.createGain();
         A.outLim = c.createDynamicsCompressor(); A.outLim.threshold.value = -3; A.outLim.knee.value = 0; A.outLim.ratio.value = 20; A.outLim.attack.value = 0.001; A.outLim.release.value = 0.1; A.outLim.connect(c.destination); // safety limiter: no digital clipping on the speakers
-        A.bus = c.createGain(); A.lim = c.createDynamicsCompressor(); A.bus.gain.value = 0.85; A.lim.threshold.value = -1; A.lim.knee.value = 0; A.lim.ratio.value = 20; A.lim.attack.value = 0.001; A.lim.release.value = 0.25; A.bus.connect(A.lim); A.lim.connect(A.dest);
+        A.bus = c.createGain(); A.lim = c.createDynamicsCompressor(); A.bus.gain.value = 0.85; A.lim.threshold.value = -1; A.lim.knee.value = 0; A.lim.ratio.value = 20; A.lim.attack.value = 0.001; A.lim.release.value = 0.25; A.mGain = c.createGain(); A.mAn = c.createAnalyser(); A.mAn.fftSize = 2048; A.bus.connect(A.mAn); A.bus.connect(A.mGain); A.mGain.connect(A.lim); A.lim.connect(A.dest);
         A.musDelay = c.createDelay(1); A.musDelay.delayTime.value = 0.12; A.musRec = c.createGain(); A.musRec.gain.value = 0.7; A.musDelay.connect(A.musRec); A.musRec.connect(A.bus);
         A.vox = c.createGain(); A.vox.gain.value = 0.8; A.vox.connect(A.bus);
         A.musicGain.connect(A.outLim); A.musicGain.connect(A.musDelay); A.musicGain.connect(A.analyser); A.musicGain.connect(A.meter);
@@ -2196,10 +2196,20 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     if (!on) { if (LV.g !== 1) { LV.g = 1; A.lev.gain.setTargetAtTime(1, t, 0.2); } return; }
     A.micPitch.getFloatTimeDomainData(LV.buf); var b = LV.buf, s = 0, i;
     for (i = 0; i < b.length; i++) s += b[i] * b[i];
-    var r = Math.sqrt(s / b.length); if (r < 0.004) return; // silence or breath: hold
+    var r = Math.sqrt(s / b.length); if (r < 0.0012) return; // silence or breath: hold (low enough for quiet phone mics)
     LV.v = LV.v ? LV.v + (r > LV.v ? 0.25 : 0.06) * (r - LV.v) : r; // fast to catch loud notes, slow to come back up
-    var g = Math.max(0.5, Math.min(5, 0.1 / LV.v));
+    var g = Math.max(0.5, Math.min(16, 0.1 / LV.v));
     if (Math.abs(g - LV.g) / LV.g > 0.02) { LV.g = g; A.lev.gain.setTargetAtTime(g, t, g < A.lev.gain.value ? 0.08 : 0.45); }
+  }, 50);
+  var ML = { v: 0, g: 1, buf: new Float32Array(2048) };
+  setInterval(function masterTick() { // master loudness: lifts the final mix (voice + music) to about -16 dBFS RMS, limiter catches peaks
+    if (!S.ctx || !A.mAn) return;
+    A.mAn.getFloatTimeDomainData(ML.buf); var b = ML.buf, s = 0, i, t = S.ctx.currentTime;
+    for (i = 0; i < b.length; i++) s += b[i] * b[i];
+    var r = Math.sqrt(s / b.length); if (r < 0.0008) return;
+    ML.v = ML.v ? ML.v + (r > ML.v ? 0.2 : 0.03) * (r - ML.v) : r;
+    var g = Math.max(1, Math.min(10, 0.16 / ML.v));
+    if (Math.abs(g - ML.g) / ML.g > 0.03) { ML.g = g; A.mGain.gain.setTargetAtTime(g, t, g < A.mGain.gain.value ? 0.1 : 0.8); }
   }, 50);
   function drawLane(now) {
     if (!P || !P.live || !$("laneOn").checked) return;
