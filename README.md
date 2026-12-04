@@ -7,7 +7,9 @@ A karaoke studio that runs in the browser: load a song, turn on karaoke mode, si
 Live: https://dev-app007.github.io/SurSangam/
 
 ## What's new (v7)
-- **Weekly singing challenge**: a new theme every week (Kannada classics, rain songs, bhajans, 90s hits and more) on the Feed. Tick "Enter this week's challenge" when posting.
+- **Modern look**: cleaner dark theme, glass cards, Plus Jakarta Sans, violet-to-pink gradients, sleeker tab bar.
+- **For all of India**: English interface, songs in any language; Kannada-only toggle and content removed, challenge themes are language-neutral.
+- **Weekly singing challenge**: a new theme every week (golden-era classics in any language, rain songs, bhajans, 90s hits, folk and more) on the Feed. Tick "Enter this week's challenge" when posting.
 - **Leaderboards**: this week's challenge ranking (score, then likes), top singers of the last 7 days, and your personal best scores from this device.
 - No database change needed: challenge entries carry a hidden `#SSyyyyWww` tag in the post title.
 

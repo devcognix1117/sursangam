@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>SurSangam · Where voices meet</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23140a16'/%3E%3Crect x='24' y='12' width='16' height='28' rx='8' fill='%23f7a21b'/%3E%3Cpath d='M16 32a16 16 0 0 0 32 0M32 48v6' stroke='%23e0287a' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <meta name="theme-color" content="#1a0b1e" />
+    <meta name="theme-color" content="#09090f" />
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" href="icon-192.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Noto+Sans+Kannada:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Noto+Sans:wght@500;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap"
     />
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
@@ -25,7 +25,7 @@
         --x-ink: #fbf3fa; --x-dim: #c4afc6; --x-saffron: #f7a21b; --x-magenta: #e0287a;
         --x-grad: linear-gradient(90deg, var(--x-saffron), var(--x-magenta));
         --x-grad-btn: linear-gradient(90deg, var(--x-saffron), #f4689e);
-        --x-kn: "Noto Sans Kannada", "Kannada Sangam MN", "Tunga", system-ui, sans-serif;
+        --x-kn: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
       }
       body { background: radial-gradient(120% 60% at 50% 0%, #3a1438 0%, var(--x-bg) 60%) fixed, var(--x-bg); color: var(--x-ink); }
       .page { max-width: 560px; padding-bottom: 0; }
@@ -152,7 +152,7 @@
       .x-bell, .x-tabs button { position: relative; }
       .x-ch { background: linear-gradient(135deg, rgba(247,162,27,.18), rgba(224,40,122,.14)); border: 1px solid rgba(247,162,27,.35); }
       .x-ch-theme { font: var(--type-heading); color: var(--x-saffron); margin: 4px 0; }
-      .x-lb-tabs .x-btn { flex: 1; }
+      .x-lb-tabs .x-btn { flex: 1; white-space: nowrap; font-size: 13px; padding: 0 10px; }
       .x-lb-r { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.05); border-radius: 14px; padding: 8px 10px; }
       .x-lb-r.is-me { outline: 2px solid var(--x-saffron); }
       .x-lb-r img { width: 36px; height: 36px; border-radius: 50%; }
@@ -220,22 +220,86 @@
       .x-ak-trophy { font-size: 56px; line-height: 1; }
       .x-ak-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
       @media (prefers-reduced-motion: reduce) { .x-logo, .x-splash img, .x-recbar i, .x-ak-tile.is-spin { animation: none; } }
+
+      /* ===== v7 modern theme layer ===== */
+      :root {
+        --x-bg: #09090f; --x-bg2: rgba(255,255,255,.05); --x-card: rgba(255,255,255,.045); --x-line: rgba(255,255,255,.09);
+        --x-ink: #f5f5fa; --x-dim: #a1a1b5; --x-saffron: #ffb547; --x-magenta: #ff4d8d; --x-violet: #7c5cff;
+        --x-grad: linear-gradient(110deg, #7c5cff 0%, #ff4d8d 55%, #ffb547 100%);
+        --x-grad-btn: linear-gradient(110deg, #7c5cff 0%, #ff4d8d 100%);
+        --x-ui: "Plus Jakarta Sans", "Noto Sans", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --r-l: 22px; --r-m: 16px; --r-s: 12px;
+      }
+      html, body, .x-app, .x-tabs, .x-toast, .x-sheet, button, input, select, textarea { font-family: var(--x-ui); }
+      body {
+        background:
+          radial-gradient(60% 40% at 15% -5%, rgba(124,92,255,.28), transparent 70%),
+          radial-gradient(50% 35% at 100% 10%, rgba(255,77,141,.18), transparent 70%),
+          radial-gradient(70% 40% at 50% 110%, rgba(255,181,71,.10), transparent 70%),
+          var(--x-bg);
+        background-attachment: fixed; color: var(--x-ink); -webkit-font-smoothing: antialiased;
+      }
+      .x-top { position: sticky; top: 0; z-index: 15; margin: 0 -8px; padding: 10px 10px; background: rgba(9,9,15,.6); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid var(--x-line); border-radius: 0 0 18px 18px; }
+      .x-top b { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; background: var(--x-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .x-top span { font-family: var(--x-ui); font-size: 12px; letter-spacing: .02em; }
+      .x-card { background: var(--x-card); border: 1px solid var(--x-line); border-radius: var(--r-l); padding: 20px; box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 12px 40px rgba(0,0,0,.35); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+      .x-card h2 { font-weight: 700; font-size: 19px; letter-spacing: -0.015em; }
+      .x-card h3 { font-weight: 700; letter-spacing: -0.01em; }
+      .x-muted { color: var(--x-dim); }
+      .x-num { background-image: var(--x-grad-btn); color: #fff; font-weight: 700; box-shadow: 0 4px 14px rgba(124,92,255,.45); }
+      .x-big { background-image: var(--x-grad-btn); color: #fff; font-weight: 700; letter-spacing: -0.01em; box-shadow: 0 10px 30px rgba(124,92,255,.40), 0 2px 0 rgba(255,255,255,.18) inset; transition: transform .15s, box-shadow .2s, filter .2s; }
+      .x-big:hover { filter: brightness(1.08); box-shadow: 0 14px 38px rgba(255,77,141,.45); }
+      .x-btn { background: rgba(255,255,255,.06); border: 1px solid var(--x-line); color: var(--x-ink); font-weight: 600; transition: background .2s, border-color .2s, transform .12s; }
+      .x-btn:hover { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.16); }
+      .x-btn.is-on { background-image: var(--x-grad-btn); color: #fff; box-shadow: 0 6px 20px rgba(124,92,255,.35); }
+      .x-rec { background: #ff3b6b; color: #fff; box-shadow: 0 6px 22px rgba(255,59,107,.45); }
+      .x-badge { background-image: var(--x-grad-btn); color: #fff; font-weight: 700; }
+      textarea, .x-input { background: rgba(0,0,0,.35); border: 1px solid var(--x-line); border-radius: var(--r-s); font-family: var(--x-ui); transition: border-color .2s, box-shadow .2s; }
+      textarea:focus, .x-input:focus { outline: none; border-color: rgba(124,92,255,.7); box-shadow: 0 0 0 4px rgba(124,92,255,.18); }
+      input[type="range"], .x-switch input { accent-color: var(--x-violet); }
+      .x-home { padding: 36px 20px 28px; }
+      .x-home h1 { font-weight: 800; font-size: clamp(38px, 11vw, 52px); letter-spacing: -0.04em; line-height: 1.02; background: var(--x-grad); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+      .x-tag { font-family: var(--x-ui); font-size: 15px; line-height: 1.5; max-width: 30ch; }
+      .x-logo { width: 120px; height: 120px; animation: x-float 4s ease-in-out infinite; filter: drop-shadow(0 10px 30px rgba(124,92,255,.45)); }
+      @keyframes x-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+      .x-steps li { background: rgba(255,255,255,.04); border: 1px solid var(--x-line); border-radius: var(--r-m); font-weight: 600; }
+      .x-stage { border-radius: 26px; box-shadow: 0 0 0 1px var(--x-line), 0 30px 60px rgba(0,0,0,.55), 0 0 80px rgba(124,92,255,.15); }
+      .x-meter { background: rgba(255,255,255,.07); }
+      .x-meter div, .x-ai #aiBar { background: var(--x-grad); }
+      .x-hint { border: 1px solid rgba(124,92,255,.35); background: rgba(124,92,255,.08); }
+      .x-score { background: rgba(255,255,255,.04); border: 1px solid var(--x-line); }
+      .x-score__big { background: var(--x-grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; }
+      .x-tabs { background: rgba(14,14,22,.72); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,.10); border-radius: 26px; box-shadow: 0 18px 50px rgba(0,0,0,.55); }
+      .x-tabs button { border-radius: 18px; color: #8d8da3; font-weight: 600; transition: color .2s, background .2s; }
+      .x-tabs button.is-on { color: #fff; background: rgba(124,92,255,.18); box-shadow: 0 0 0 1px rgba(124,92,255,.35) inset; }
+      .x-tabs button.is-on svg { color: #b9a6ff; filter: drop-shadow(0 0 8px rgba(124,92,255,.7)); }
+      .x-toast { background: rgba(250,250,255,.96); color: #12121a; border-radius: 14px; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+      .x-splash { background: var(--x-bg); }
+      .x-splash p { font-family: var(--x-ui); letter-spacing: .04em; }
+      .x-sheet-in { background: rgba(18,18,28,.92) !important; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid var(--x-line); }
+      .x-ch { background: linear-gradient(135deg, rgba(124,92,255,.22), rgba(255,77,141,.14) 60%, rgba(255,181,71,.10)); border: 1px solid rgba(124,92,255,.35); }
+      .x-ch-theme { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; background: var(--x-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .x-lb-r, .x-ad-u { background: rgba(255,255,255,.04); border: 1px solid var(--x-line); }
+      .x-lb-r.is-me { outline: 2px solid rgba(124,92,255,.8); }
+      .x-lb-s { color: #ffb547; }
+      .x-bell-n, .x-tab-n { background: #ff4d8d; }
+      ::selection { background: rgba(124,92,255,.45); }
     </style>
   </head>
   <body>
-    <div class="x-splash" id="splash" aria-hidden="true"><img src="logo.png" alt="" /><p>ಸ್ವರಗಳ ಸಂಗಮ</p></div>
+    <div class="x-splash" id="splash" aria-hidden="true"><img src="logo.png" alt="" /><p>Where voices meet</p></div>
     <div class="page" id="top">
       <main class="main x-app">
-        <div class="x-top"><img id="logoImg" src="logo.png" alt="SurSangam logo" /><b>SurSangam</b><span>ಸ್ವರಗಳ ಸಂಗಮ</span>
+        <div class="x-top"><img id="logoImg" src="logo.png" alt="SurSangam logo" /><b>SurSangam</b><span>Where voices meet</span>
           <button type="button" class="x-pbtn" id="profBtn" aria-label="Profile"><span id="profAv">👤</span></button>
-          <div class="x-lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><i aria-hidden="true">|</i><button type="button" data-lang="kn" lang="kn">ಕನ್ನಡ</button></div></div>
+          </div>
 
         <!-- HOME -->
         <section class="x-view is-on" id="v-home" aria-label="Home">
           <div class="x-card x-home">
             <img class="x-logo" src="logo.png" alt="" />
             <h1>SurSangam</h1>
-            <p class="x-tag" data-i18n="tag">Where voices meet · ಸ್ವರಗಳ ಸಂಗಮ</p>
+            <p class="x-tag" data-i18n="tag">Karaoke, duets and Antakshari in every Indian language</p>
             <button class="x-big" data-go="sing" data-i18n="start">🎤 Start Singing</button>
             <ol class="x-steps">
               <li><span class="x-num">1</span><span data-i18n="step1">Pick a song</span></li>
@@ -263,7 +327,7 @@
             <p class="x-muted" data-i18n="akTimerL">Turn timer</p>
             <div class="x-chips" id="akT"><button class="x-btn" type="button" data-v="30" data-f="s">30</button><button class="x-btn" type="button" data-v="45" data-f="s">45</button><button class="x-btn" type="button" data-v="60" data-f="s">60</button></div>
             <p class="x-muted" data-i18n="akSetL">Letter set</p>
-            <div class="x-chips" id="akS"><button class="x-btn" type="button" data-v="en">English A–Z</button><button class="x-btn" type="button" data-v="kn" lang="kn">ಕನ್ನಡ</button><button class="x-btn" type="button" data-v="hi" lang="hi">हिन्दी</button></div>
+            <div class="x-chips" id="akS"><button class="x-btn" type="button" data-v="en">English A–Z</button><button class="x-btn" type="button" data-v="hi" lang="hi">हिन्दी</button></div>
             <p class="x-muted" data-i18n="akGoalL">Rounds to win</p>
             <div class="x-chips" id="akG"><button class="x-btn" type="button" data-v="10" data-f="p">10</button><button class="x-btn" type="button" data-v="20" data-f="p">20</button><button class="x-btn" type="button" data-v="30" data-f="p">30</button></div>
             <label class="x-switch"><input type="checkbox" id="akSur" /> <span data-i18n="akSur">Surprise rounds</span></label>
@@ -360,7 +424,7 @@
 
           <div class="x-card">
             <details class="x-more x-more--top"><summary><span class="x-num">2</span><span data-i18n="lyricsOpt">Lyrics (optional)</span></summary>
-            <textarea id="lyrics" placeholder="Paste lyrics: one line each, or LRC like [00:12.50] ನನ್ನ ಹಾಡು" data-i18n-ph="lyricsPh"></textarea>
+            <textarea id="lyrics" placeholder="Paste lyrics: one line each, or LRC like [00:12.50] First line of the song" data-i18n-ph="lyricsPh"></textarea>
             <div class="x-row">
               <button class="x-btn" id="syncBtn">👆 Tap to sync</button>
               <span class="x-muted x-grow" id="lyricInfo">No lyrics yet</span>
@@ -646,7 +710,7 @@
           <label class="x-switch"><input type="checkbox" data-feat="duet" /> <span data-i18n="duet">Duet</span></label>
           <label class="x-switch"><input type="checkbox" data-feat="anta" /> <span data-i18n="akTab">Antakshari</span></label>
           <div class="x-row"><span class="x-grow" data-i18n="adMax">Max recording length</span><select class="x-input" id="adMaxLen" aria-label="Max recording length"><option value="0">∞</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></div>
-          <div class="x-row"><span class="x-grow" data-i18n="adLang">Default language</span><select class="x-input" id="adLangSel" aria-label="Default language"><option value="">Auto</option><option value="en">English</option><option value="kn">ಕನ್ನಡ</option></select></div>
+          <select id="adLangSel" hidden aria-hidden="true"><option value="">Auto</option></select>
           <h3 data-i18n="adData">Data</h3>
           <div class="x-row"><button class="x-btn x-grow" type="button" id="adExport" data-i18n="adExport">⬇ Export backup</button><label class="x-btn x-file x-grow"><span data-i18n="adImport">⬆ Import backup</span><input type="file" id="adImportIn" accept="application/json,.json" /></label></div>
           <div class="x-row"><button class="x-btn x-grow" type="button" id="adNewPin" data-i18n="adNewPin">Change admin PIN</button><button class="x-btn x-grow" type="button" id="adReset" data-i18n="adReset">⚠ Reset app on this device</button></div>
@@ -696,7 +760,7 @@
   var A = {}; // audio nodes
 
   // ---------- Helpers ----------
-  // ---------- Language: EN | ಕನ್ನಡ ----------
+  // ---------- UI strings (English UI; songs in any language) ----------
   var I18N = {
     micSelL: { en: "Microphone", kn: "ಮೈಕ್ರೊಫೋನ್" }, micAuto: { en: "Automatic (best for music)", kn: "ಸ್ವಯಂಚಾಲಿತ (ಸಂಗೀತಕ್ಕೆ ಉತ್ತಮ)" },
     micBtKeep: { en: "Using the built-in mic so your Bluetooth headphones keep full music quality.", kn: "ನಿಮ್ಮ ಬ್ಲೂಟೂತ್ ಹೆಡ್‌ಫೋನ್‌ನಲ್ಲಿ ಸಂಗೀತ ಪೂರ್ಣ ಗುಣಮಟ್ಟದಲ್ಲಿರಲು ಫೋನ್‌ನ ಒಳಗಿನ ಮೈಕ್ ಬಳಸಲಾಗುತ್ತಿದೆ." },
@@ -729,7 +793,7 @@
     ntDown: { en: "That song is further down your feed.", kn: "ಆ ಹಾಡು ನಿಮ್ಮ ಫೀಡ್‌ನಲ್ಲಿ ಇನ್ನೂ ಕೆಳಗಿದೆ." },
     ntOn: { en: "Alerts on. You'll hear about likes and comments while SurSangam is open.", kn: "ಎಚ್ಚರಿಕೆಗಳು ಆನ್. SurSangam ತೆರೆದಿರುವಾಗ ಲೈಕ್ ಮತ್ತು ಕಾಮೆಂಟ್‌ಗಳ ಬಗ್ಗೆ ತಿಳಿಸಲಾಗುತ್ತದೆ." },
     home: { en: "Home", kn: "ಮುಖಪುಟ" }, sing: { en: "Sing", kn: "ಹಾಡು" }, duet: { en: "Duet", kn: "ಜೋಡಿ ಗಾಯನ" }, recs: { en: "Recordings", kn: "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು" },
-    tag: { en: "Where voices meet · ಸ್ವರಗಳ ಸಂಗಮ", kn: "ಧ್ವನಿಗಳು ಸೇರುವ ತಾಣ" },
+    tag: { en: "Karaoke, duets and Antakshari in every Indian language", kn: "ಧ್ವನಿಗಳು ಸೇರುವ ತಾಣ" },
     start: { en: "🎤 Start Singing", kn: "🎤 ಹಾಡಲು ಪ್ರಾರಂಭಿಸಿ" },
     step1: { en: "Pick a song", kn: "ಹಾಡನ್ನು ಆರಿಸಿ" }, step2: { en: "Sing with lyrics", kn: "ಸಾಹಿತ್ಯದೊಂದಿಗೆ ಹಾಡಿ" }, step3: { en: "Save & share", kn: "ಉಳಿಸಿ ಮತ್ತು ಹಂಚಿಕೊಳ್ಳಿ" },
     install: { en: "⬇ Install app", kn: "⬇ ಆ್ಯಪ್ ಸ್ಥಾಪಿಸಿ" },
@@ -751,7 +815,7 @@
 aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ… {n} MB" }, aiPrep: { en: "Preparing…", kn: "ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…" }, aiStart: { en: "Starting the AI…", kn: "AI ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ…" }, aiRun: { en: "Removing vocals… {k}/{n} · about {m} min left", kn: "ಗಾಯನ ತೆಗೆಯಲಾಗುತ್ತಿದೆ… {k}/{n} · ಸುಮಾರು {m} ನಿಮಿಷ ಬಾಕಿ" }, aiDone: { en: "Vocals removed! Your karaoke track is ready.", kn: "ಗಾಯನ ತೆಗೆಯಲಾಗಿದೆ! ನಿಮ್ಮ ಕರಾಒಕೆ ಟ್ರ್ಯಾಕ್ ಸಿದ್ಧ." }, aiFail: { en: "The AI couldn't finish on this device. Karaoke mode still works.", kn: "ಈ ಸಾಧನದಲ್ಲಿ AI ಪೂರ್ಣಗೊಳ್ಳಲಿಲ್ಲ. ಕರಾಒಕೆ ಮೋಡ್ ಇನ್ನೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ." },
     karaHint: { en: "Works best on stereo tracks with centred vocals; bass under 150 Hz is kept.", kn: "ಮಧ್ಯದಲ್ಲಿ ಗಾಯನವಿರುವ ಸ್ಟೀರಿಯೋ ಹಾಡುಗಳಲ್ಲಿ ಉತ್ತಮ; 150 Hz ಕೆಳಗಿನ ಬಾಸ್ ಉಳಿಯುತ್ತದೆ." },
     musicVol: { en: "Music volume", kn: "ಸಂಗೀತದ ಧ್ವನಿಮಟ್ಟ" }, singerPh: { en: "Singer name (shown on video)", kn: "ಗಾಯಕರ ಹೆಸರು (ವೀಡಿಯೋದಲ್ಲಿ ಕಾಣುತ್ತದೆ)" },
-    lyrics: { en: "Lyrics", kn: "ಸಾಹಿತ್ಯ" }, lyricsPh: { en: "Paste lyrics: one line each, or LRC like [00:12.50] ನನ್ನ ಹಾಡು", kn: "ಸಾಹಿತ್ಯ ಅಂಟಿಸಿ: ಸಾಲಿಗೊಂದು, ಅಥವಾ LRC ರೀತಿ [00:12.50] ನನ್ನ ಹಾಡು" },
+    lyrics: { en: "Lyrics", kn: "ಸಾಹಿತ್ಯ" }, lyricsPh: { en: "Paste lyrics: one line each, or LRC like [00:12.50] First line of the song", kn: "ಸಾಹಿತ್ಯ ಅಂಟಿಸಿ: ಸಾಲಿಗೊಂದು, ಅಥವಾ LRC ರೀತಿ [00:12.50] First line of the song" },
     sync: { en: "👆 Tap to sync", kn: "👆 ಹೊಂದಿಸಲು ತಟ್ಟಿ" }, syncAt: { en: "👆 Tap at line {n}", kn: "👆 ಸಾಲು {n} ರಲ್ಲಿ ತಟ್ಟಿ" },
     noLyrics: { en: "No lyrics yet", kn: "ಇನ್ನೂ ಸಾಹಿತ್ಯ ಇಲ್ಲ" }, lrcLines: { en: "{n} timed lines (LRC) ✓", kn: "{n} ಸಮಯಬದ್ಧ ಸಾಲುಗಳು (LRC) ✓" },
     plainLines: { en: "{n} lines. Tap to sync while the song plays.", kn: "{n} ಸಾಲುಗಳು. ಹಾಡು ನುಡಿಯುವಾಗ ತಟ್ಟಿ ಹೊಂದಿಸಿ." },
@@ -852,7 +916,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     bgOff: { en: "Stage background off: your camera shows as it is.", kn: "ವೇದಿಕೆ ಹಿನ್ನೆಲೆ ಆಫ್: ನಿಮ್ಮ ಕ್ಯಾಮೆರಾ ಇದ್ದಂತೆಯೇ ಕಾಣುತ್ತದೆ." },
     ytStats: { en: "Pitch stability {a}% · Voice coverage {c}%", kn: "ಶ್ರುತಿ ಸ್ಥಿರತೆ {a}% · ಧ್ವನಿ ವ್ಯಾಪ್ತಿ {c}%" },
     tYt: { en: "Scored on your own voice: how steady you held each note and how much you sang.", kn: "ನಿಮ್ಮ ಧ್ವನಿಯ ಮೇಲೆ ಅಂಕ: ಸ್ವರವನ್ನು ಎಷ್ಟು ಸ್ಥಿರವಾಗಿ ಹಿಡಿದಿರಿ ಮತ್ತು ಎಷ್ಟು ಹಾಡಿದಿರಿ." },
-    "q1": { en: "Kannada karaoke", kn: "ಕನ್ನಡ ಕರೋಕೆ" }, "q2": { en: "Hindi old songs karaoke", kn: "ಹಳೆಯ ಹಿಂದಿ ಹಾಡು ಕರೋಕೆ" },
+    "q1": { en: "South Indian hits karaoke", kn: "South Indian hits karaoke" }, "q2": { en: "Hindi old songs karaoke", kn: "ಹಳೆಯ ಹಿಂದಿ ಹಾಡು ಕರೋಕೆ" },
     "q3": { en: "Kishore Kumar karaoke", kn: "ಕಿಶೋರ್ ಕುಮಾರ್ ಕರೋಕೆ" }, "q4": { en: "SPB karaoke", kn: "SPB ಕರೋಕೆ" },
     "q5": { en: "Rafi karaoke", kn: "ರಫಿ ಕರೋಕೆ" }, "q6": { en: "Bollywood duet karaoke", kn: "ಬಾಲಿವುಡ್ ಜೋಡಿ ಕರೋಕೆ" },
     akTab: { en: "Antakshari", kn: "ಅಂತ್ಯಾಕ್ಷರಿ" }, akHome: { en: "🎲 Play Antakshari with family", kn: "🎲 ಕುಟುಂಬದೊಂದಿಗೆ ಅಂತ್ಯಾಕ್ಷರಿ ಆಡಿ" },
@@ -870,7 +934,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     akWins: { en: "🏆 {t} wins!", kn: "🏆 {t} ಗೆದ್ದಿತು!" }, akPrompt: { en: "Sing a song starting with {l}", kn: "{l} ಅಕ್ಷರದಿಂದ ಶುರುವಾಗುವ ಹಾಡು ಹಾಡಿ" },
     akFirst: { en: "Spin for the first letter", kn: "ಮೊದಲ ಅಕ್ಷರಕ್ಕಾಗಿ ತಿರುಗಿಸಿ" }, akNextL: { en: "Pick the next team's letter", kn: "ಮುಂದಿನ ತಂಡದ ಅಕ್ಷರ ಆರಿಸಿ" },
     akUp: { en: "Time's up! Sang it or missed?", kn: "ಸಮಯ ಮುಗಿಯಿತು! ಹಾಡಿದರೇ ಅಥವಾ ತಪ್ಪಿತೇ?" },
-    akR1: { en: "Duet round: two members sing together", kn: "ಜೋಡಿ ಸುತ್ತು: ಇಬ್ಬರು ಸದಸ್ಯರು ಒಟ್ಟಿಗೆ ಹಾಡಿ" }, akR2: { en: "Kannada only", kn: "ಕನ್ನಡ ಹಾಡುಗಳು ಮಾತ್ರ" },
+    akR1: { en: "Duet round: two members sing together", kn: "ಜೋಡಿ ಸುತ್ತು: ಇಬ್ಬರು ಸದಸ್ಯರು ಒಟ್ಟಿಗೆ ಹಾಡಿ" }, akR2: { en: "One language only (the group picks)", kn: "One language only (the group picks)" },
     akR3: { en: "Old classics (before 1990)", kn: "ಹಳೆಯ ಕ್ಲಾಸಿಕ್ ಹಾಡುಗಳು (1990ಕ್ಕಿಂತ ಮೊದಲು)" }, akR4: { en: "Sing only the tune, hum, no words", kn: "ರಾಗ ಮಾತ್ರ ಗುನುಗಿ, ಪದಗಳಿಲ್ಲ" },
     recHint: { en: "Press Record. Camera and mic switch on by themselves.", kn: "ರೆಕಾರ್ಡ್ ಒತ್ತಿ. ಕ್ಯಾಮೆರಾ ಮತ್ತು ಮೈಕ್ ತಾನಾಗಿಯೇ ಆನ್ ಆಗುತ್ತವೆ." }, singStep: { en: "Sing", kn: "ಹಾಡಿ" }, moreSong: { en: "More song options (karaoke, key, speed)", kn: "ಇನ್ನಷ್ಟು ಹಾಡಿನ ಆಯ್ಕೆಗಳು (ಕರಾಒಕೆ, ಕೀ, ವೇಗ)" }, pickSong: { en: "Pick a song", kn: "ಹಾಡು ಆರಿಸಿ" }, lyricsOpt: { en: "Lyrics (optional)", kn: "ಸಾಹಿತ್ಯ (ಐಚ್ಛಿಕ)" }, moreSet: { en: "⚙ More settings (camera, stage, look, live effects)", kn: "⚙ ಇನ್ನಷ್ಟು ಸೆಟ್ಟಿಂಗ್‌ಗಳು (ಕ್ಯಾಮೆರಾ, ವೇದಿಕೆ, ನೋಟ, ಲೈವ್ ಪರಿಣಾಮಗಳು)" }, saveP: { en: "⬇ Save to phone", kn: "⬇ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಸಿ" }, takeHint: { en: "Post it as it is, or open the Studio to make it better first.", kn: "ಹಾಗೆಯೇ ಪೋಸ್ಟ್ ಮಾಡಿ, ಅಥವಾ ಮೊದಲು ಸ್ಟುಡಿಯೋದಲ್ಲಿ ಇನ್ನಷ್ಟು ಚೆನ್ನಾಗಿ ಮಾಡಿ." }, edAutoTop: { en: "✨ One-tap best sound", kn: "✨ ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ಉತ್ತಮ ಧ್ವನಿ" }, svVoice: { en: "🎤 Voice (pitch, auto-tune, tone)", kn: "🎤 ಧ್ವನಿ (ಸ್ವರ, ಆಟೋ-ಟ್ಯೂನ್, ಟೋನ್)" }, studio: { en: "🎬 Studio", kn: "🎬 ಸ್ಟುಡಿಯೋ" }, edBtn: { en: "🎬 Studio: edit audio & video", kn: "🎬 ಸ್ಟುಡಿಯೋ: ಆಡಿಯೋ ಮತ್ತು ವಿಡಿಯೋ ತಿದ್ದಿ" }, svVideo: { en: "🎬 Video", kn: "🎬 ವಿಡಿಯೋ" }, svStart: { en: "Start (s)", kn: "ಆರಂಭ (ಸೆ)" }, svEnd: { en: "End (s)", kn: "ಅಂತ್ಯ (ಸೆ)" }, svFadeIn: { en: "Fade in (s)", kn: "ಫೇಡ್ ಇನ್ (ಸೆ)" }, svFadeOut: { en: "Fade out (s)", kn: "ಫೇಡ್ ಔಟ್ (ಸೆ)" }, svFormat: { en: "Format", kn: "ಆಕಾರ" }, fOrig: { en: "Original", kn: "ಮೂಲ" }, f916: { en: "9:16 Reels / Status", kn: "9:16 ರೀಲ್ಸ್ / ಸ್ಟೇಟಸ್" }, f11: { en: "1:1 Square", kn: "1:1 ಚೌಕ" }, f169: { en: "16:9 YouTube", kn: "16:9 ಯೂಟ್ಯೂಬ್" }, svLook: { en: "Colour look", kn: "ಬಣ್ಣದ ಶೈಲಿ" }, lNone: { en: "None", kn: "ಯಾವುದೂ ಇಲ್ಲ" }, lVivid: { en: "Vivid", kn: "ಗಾಢ ಬಣ್ಣ" }, lCine: { en: "Cinema", kn: "ಸಿನಿಮಾ" }, svBri: { en: "Brightness", kn: "ಪ್ರಕಾಶ" }, svCon: { en: "Contrast", kn: "ಕಾಂಟ್ರಾಸ್ಟ್" }, svSat: { en: "Colour", kn: "ಬಣ್ಣ" }, rRoom: { en: "Room", kn: "ಕೋಣೆ" }, rPlate: { en: "Plate", kn: "ಪ್ಲೇಟ್" }, rHall: { en: "Hall", kn: "ಸಭಾಂಗಣ" }, rTemple: { en: "Temple", kn: "ದೇವಾಲಯ" }, svAfter: { en: "After applying, post it to SurSangam, save it to your phone or send it on WhatsApp. You can also skip editing and post the take as it is.", kn: "ಅನ್ವಯಿಸಿದ ನಂತರ SurSangam ಗೆ ಪೋಸ್ಟ್ ಮಾಡಿ, ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಸಿ ಅಥವಾ WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ. ತಿದ್ದದೆ ಹಾಗೆಯೇ ಪೋಸ್ಟ್ ಮಾಡಲೂಬಹುದು." }, svReady: { en: "Edited take ready. Post it, save it or send it on WhatsApp.", kn: "ತಿದ್ದಿದ ಟೇಕ್ ಸಿದ್ಧ. ಪೋಸ್ಟ್ ಮಾಡಿ, ಉಳಿಸಿ ಅಥವಾ WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ." }, svSaveTip: { en: "Choose \"Save Video\" to keep it in Photos.", kn: "ಫೋಟೋಸ್‌ನಲ್ಲಿ ಉಳಿಸಲು \"Save Video\" ಆರಿಸಿ." }, edTitle: { en: "Voice editor", kn: "ಧ್ವನಿ ಸಂಪಾದಕ" },
     edHint: { en: "Plays your take with the changes. Every control is live.", kn: "ಬದಲಾವಣೆಗಳೊಂದಿಗೆ ನಿಮ್ಮ ಟೇಕ್ ಪ್ಲೇ ಆಗುತ್ತದೆ. ಎಲ್ಲ ನಿಯಂತ್ರಣಗಳು ತಕ್ಷಣ ಕೆಲಸ ಮಾಡುತ್ತವೆ." },
@@ -881,7 +945,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     pWarm: { en: "Warm", kn: "ಬೆಚ್ಚಗೆ" }, pBright: { en: "Bright", kn: "ಪ್ರಖರ" }, pOldFilm: { en: "Old Film", kn: "ಹಳೆಯ ಸಿನಿಮಾ" },
     edClean: { en: "Clean up", kn: "ಸ್ವಚ್ಛಗೊಳಿಸಿ" }, edHiss: { en: "Remove hiss/hum", kn: "ಸೀಳು/ಗುಂಯ್ ಶಬ್ದ ತೆಗೆದುಹಾಕಿ" }, edPolish: { en: "Polish", kn: "ಹೊಳಪು" },
     edTune: { en: "Auto-tune", kn: "ಆಟೋ-ಟ್ಯೂನ್" }, edTuneAmt: { en: "Strength", kn: "ತೀವ್ರತೆ" }, scChr: { en: "Any song (all notes)", kn: "ಯಾವುದೇ ಹಾಡು (ಎಲ್ಲಾ ಸ್ವರ)" }, scMaj: { en: "Major key", kn: "ಮೇಜರ್ ಕೀ" }, scMin: { en: "Minor key", kn: "ಮೈನರ್ ಕೀ" }, edTuneHint: { en: "Gently pulls off-key notes onto the right note. 20–40 sounds natural, 100 gives the robotic pop effect.", kn: "ತಪ್ಪಿದ ಸ್ವರಗಳನ್ನು ಸರಿಯಾದ ಸ್ವರಕ್ಕೆ ನಿಧಾನವಾಗಿ ಎಳೆಯುತ್ತದೆ. 20–40 ಸಹಜ, 100 ರೋಬೋಟಿಕ್ ಪಾಪ್ ಪರಿಣಾಮ." }, edVoice: { en: "Voice character", kn: "ಧ್ವನಿಯ ಸ್ವಭಾವ" }, edDbl: { en: "Doubler (fuller voice)", kn: "ಡಬ್ಲರ್ (ಪೂರ್ಣ ಧ್ವನಿ)" }, edEss: { en: "De-esser (soften S sounds)", kn: "ಡಿ-ಎಸ್ಸರ್ (ಸ್ ಶಬ್ದ ಮೃದು)" }, hOff: { en: "No harmony", kn: "ಹಾರ್ಮನಿ ಇಲ್ಲ" }, h3: { en: "+ 3rd", kn: "+ 3ನೇ" }, h5: { en: "+ 5th", kn: "+ 5ನೇ" }, h35: { en: "3rd + 5th", kn: "3ನೇ + 5ನೇ" }, h8: { en: "Octave below", kn: "ಕೆಳ ಅಷ್ಟಕ" }, edAuto: { en: "✨ Auto mix (balance voice & music)", kn: "✨ ಆಟೋ ಮಿಕ್ಸ್ (ಧ್ವನಿ ಮತ್ತು ಸಂಗೀತ ಸಮತೋಲನ)" }, edLoud: { en: "Streaming loudness (−14 LUFS, like YouTube/Spotify)", kn: "ಸ್ಟ್ರೀಮಿಂಗ್ ಧ್ವನಿಮಟ್ಟ (−14 LUFS, YouTube/Spotify ಹಾಗೆ)" }, vqHD: { en: "Full HD 1080p video", kn: "ಫುಲ್ HD 1080p ವಿಡಿಯೋ" }, autoMixed: { en: "Auto mix set: voice sits clearly above the music.", kn: "ಆಟೋ ಮಿಕ್ಸ್: ಧ್ವನಿ ಸಂಗೀತದ ಮೇಲೆ ಸ್ಪಷ್ಟವಾಗಿದೆ." },
-    pfWho: { en: "Who's singing?", kn: "ಯಾರು ಹಾಡುತ್ತಿದ್ದಾರೆ?" }, pfPinAsk: { en: "Enter your 4-digit PIN", kn: "ನಿಮ್ಮ 4-ಅಂಕಿ PIN ನಮೂದಿಸಿ" }, pfLogin: { en: "Log in", kn: "ಲಾಗಿನ್" }, pfNew: { en: "Create your profile", kn: "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ರಚಿಸಿ" }, pfNamePh: { en: "Your name", kn: "ನಿಮ್ಮ ಹೆಸರು" }, pfPhoto: { en: "📷 Add my photo", kn: "📷 ನನ್ನ ಫೋಟೋ ಸೇರಿಸಿ" }, pfToon: { en: "Or pick a toon avatar", kn: "ಅಥವಾ ಕಾರ್ಟೂನ್ ಅವತಾರ ಆರಿಸಿ" }, pfPinPh: { en: "PIN (optional, 4 digits)", kn: "PIN (ಐಚ್ಛಿಕ, 4 ಅಂಕಿ)" }, pfSave: { en: "✓ Save profile", kn: "✓ ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ" }, pfDel: { en: "🗑 Delete", kn: "🗑 ಅಳಿಸಿ" }, pfAdd: { en: "＋ New profile", kn: "＋ ಹೊಸ ಪ್ರೊಫೈಲ್" }, pfEdit: { en: "✎ Edit my profile", kn: "✎ ನನ್ನ ಪ್ರೊಫೈಲ್ ಬದಲಿಸಿ" }, pfOut: { en: "Log out", kn: "ಲಾಗ್ ಔಟ್" }, pfShare: { en: "↗ Invite family & friends to SurSangam", kn: "↗ ಕುಟುಂಬ ಮತ್ತು ಸ್ನೇಹಿತರನ್ನು SurSangam ಗೆ ಆಹ್ವಾನಿಸಿ" }, pfNote: { en: "Profiles are saved on this device only, so the whole family can share one phone.", kn: "ಪ್ರೊಫೈಲ್‌ಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ, ಇಡೀ ಕುಟುಂಬ ಒಂದೇ ಫೋನ್ ಬಳಸಬಹುದು." }, pfHi: { en: "Welcome, {n}! 🎤", kn: "ಸ್ವಾಗತ, {n}! 🎤" }, pfBye: { en: "Logged out.", kn: "ಲಾಗ್ ಔಟ್ ಆಗಿದೆ." }, pfWrong: { en: "Wrong PIN. Try again.", kn: "ತಪ್ಪು PIN. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ." }, pfNeedName: { en: "Add your name first.", kn: "ಮೊದಲು ನಿಮ್ಮ ಹೆಸರು ಸೇರಿಸಿ." }, pfPin4: { en: "The PIN must be 4 digits.", kn: "PIN 4 ಅಂಕಿಗಳಾಗಿರಬೇಕು." }, pfDelQ: { en: "Delete this profile?", kn: "ಈ ಪ್ರೊಫೈಲ್ ಅಳಿಸಬೇಕೇ?" }, pfCopied: { en: "Link copied. Paste it in WhatsApp to invite.", kn: "ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ. ಆಹ್ವಾನಿಸಲು WhatsApp ನಲ್ಲಿ ಪೇಸ್ಟ್ ಮಾಡಿ." }, pfInvite: { en: "Come sing with me on SurSangam 🎤 Karaoke, duets & Antakshari in Kannada and more:", kn: "SurSangam ನಲ್ಲಿ ನನ್ನೊಂದಿಗೆ ಹಾಡಿ 🎤 ಕರಾಒಕೆ, ಡ್ಯುಯೆಟ್ ಮತ್ತು ಅಂತ್ಯಾಕ್ಷರಿ:" },
+    pfWho: { en: "Who's singing?", kn: "ಯಾರು ಹಾಡುತ್ತಿದ್ದಾರೆ?" }, pfPinAsk: { en: "Enter your 4-digit PIN", kn: "ನಿಮ್ಮ 4-ಅಂಕಿ PIN ನಮೂದಿಸಿ" }, pfLogin: { en: "Log in", kn: "ಲಾಗಿನ್" }, pfNew: { en: "Create your profile", kn: "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ರಚಿಸಿ" }, pfNamePh: { en: "Your name", kn: "ನಿಮ್ಮ ಹೆಸರು" }, pfPhoto: { en: "📷 Add my photo", kn: "📷 ನನ್ನ ಫೋಟೋ ಸೇರಿಸಿ" }, pfToon: { en: "Or pick a toon avatar", kn: "ಅಥವಾ ಕಾರ್ಟೂನ್ ಅವತಾರ ಆರಿಸಿ" }, pfPinPh: { en: "PIN (optional, 4 digits)", kn: "PIN (ಐಚ್ಛಿಕ, 4 ಅಂಕಿ)" }, pfSave: { en: "✓ Save profile", kn: "✓ ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ" }, pfDel: { en: "🗑 Delete", kn: "🗑 ಅಳಿಸಿ" }, pfAdd: { en: "＋ New profile", kn: "＋ ಹೊಸ ಪ್ರೊಫೈಲ್" }, pfEdit: { en: "✎ Edit my profile", kn: "✎ ನನ್ನ ಪ್ರೊಫೈಲ್ ಬದಲಿಸಿ" }, pfOut: { en: "Log out", kn: "ಲಾಗ್ ಔಟ್" }, pfShare: { en: "↗ Invite family & friends to SurSangam", kn: "↗ ಕುಟುಂಬ ಮತ್ತು ಸ್ನೇಹಿತರನ್ನು SurSangam ಗೆ ಆಹ್ವಾನಿಸಿ" }, pfNote: { en: "Profiles are saved on this device only, so the whole family can share one phone.", kn: "ಪ್ರೊಫೈಲ್‌ಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ, ಇಡೀ ಕುಟುಂಬ ಒಂದೇ ಫೋನ್ ಬಳಸಬಹುದು." }, pfHi: { en: "Welcome, {n}! 🎤", kn: "ಸ್ವಾಗತ, {n}! 🎤" }, pfBye: { en: "Logged out.", kn: "ಲಾಗ್ ಔಟ್ ಆಗಿದೆ." }, pfWrong: { en: "Wrong PIN. Try again.", kn: "ತಪ್ಪು PIN. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ." }, pfNeedName: { en: "Add your name first.", kn: "ಮೊದಲು ನಿಮ್ಮ ಹೆಸರು ಸೇರಿಸಿ." }, pfPin4: { en: "The PIN must be 4 digits.", kn: "PIN 4 ಅಂಕಿಗಳಾಗಿರಬೇಕು." }, pfDelQ: { en: "Delete this profile?", kn: "ಈ ಪ್ರೊಫೈಲ್ ಅಳಿಸಬೇಕೇ?" }, pfCopied: { en: "Link copied. Paste it in WhatsApp to invite.", kn: "ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ. ಆಹ್ವಾನಿಸಲು WhatsApp ನಲ್ಲಿ ಪೇಸ್ಟ್ ಮಾಡಿ." }, pfInvite: { en: "Come sing with me on SurSangam 🎤 Karaoke, duets & Antakshari in every Indian language:", kn: "SurSangam ನಲ್ಲಿ ನನ್ನೊಂದಿಗೆ ಹಾಡಿ 🎤 ಕರಾಒಕೆ, ಡ್ಯುಯೆಟ್ ಮತ್ತು ಅಂತ್ಯಾಕ್ಷರಿ:" },
     hdDrop: { en: "This device can't keep Full HD smooth, so this take records in HD 720p.", kn: "ಈ ಸಾಧನದಲ್ಲಿ ಫುಲ್ HD ಸುಗಮವಾಗಿರದು, ಈ ಟೇಕ್ HD 720p ನಲ್ಲಿ ದಾಖಲಾಗುತ್ತದೆ." },
     waInv: { en: "Invite friends on WhatsApp", kn: "WhatsApp ನಲ್ಲಿ ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ" },
     waShare: { en: "WhatsApp", kn: "WhatsApp" }, waISang: { en: "I sang {t} on SurSangam 🎤", kn: "ನಾನು SurSangam ನಲ್ಲಿ {t} ಹಾಡಿದ್ದೇನೆ 🎤" }, waSang: { en: "sang {t} on SurSangam 🎤", kn: "SurSangam ನಲ್ಲಿ {t} ಹಾಡಿದ್ದಾರೆ 🎤" }, waSaved: { en: "Video saved. In WhatsApp, tap 📎 and attach it.", kn: "ವಿಡಿಯೋ ಉಳಿಸಲಾಗಿದೆ. WhatsApp ನಲ್ಲಿ 📎 ಒತ್ತಿ ಲಗತ್ತಿಸಿ." },
@@ -896,7 +960,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   var BY_EN = {}; Object.keys(I18N).forEach(function (k) { BY_EN[I18N[k].en] = k; });
   var LANG = "";
   try { LANG = localStorage.getItem("ss-lang") || (JSON.parse(localStorage.getItem("ss-admin") || "{}").lang) || ""; } catch (e) {}
-  if (LANG !== "en" && LANG !== "kn") LANG = /^kn/i.test(navigator.language || "") ? "kn" : "en";
+  LANG = "en"; // one interface for all of India: songs in any language, UI in English
   // L() translates by the English text, filling {n}-style slots from v.
   function L(en, v) {
     var k = BY_EN[en], s = k ? I18N[k][LANG] : en;
@@ -1347,7 +1411,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     var end = next && next.t !== null ? next.t : cur.t + 4;
     return { cur: cur, next: next, p: Math.min(1, (time - cur.t) / Math.max(0.3, (end - cur.t) * 0.9)) };
   }
-  try { if (document.fonts) document.fonts.load('700 56px "Noto Sans Kannada"', "ಸ್ವರ").catch(function () {}); } catch (e) {}
+  try { if (document.fonts) document.fonts.load('700 56px "Noto Sans"', "Sur").catch(function () {}); } catch (e) {}
 
   // ---------- Camera & mic (only on tap) ----------
   async function getCamera() {
@@ -1650,7 +1714,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     return rows;
   }
   function roundRect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-  var FONT = '"Noto Sans Kannada", "Kannada Sangam MN", system-ui, sans-serif';
+  var FONT = '"Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif';
   function drawLyrics(time) {
     if (!S.lines.length) return;
     var L = currentLyric(time);
@@ -1853,8 +1917,8 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     b.addEventListener("click", function () { $("ytQuery").value = I18N[k].en; ytSearch(I18N[k].en); });
     $("ytChips").appendChild(b);
   });
-  $("ytFind").addEventListener("click", function () { ytSearch($("ytQuery").value || "Kannada"); });
-  $("ytQuery").addEventListener("keydown", function (e) { if (e.key === "Enter") ytSearch(this.value || "Kannada"); });
+  $("ytFind").addEventListener("click", function () { ytSearch($("ytQuery").value || "karaoke"); });
+  $("ytQuery").addEventListener("keydown", function (e) { if (e.key === "Enter") ytSearch(this.value || "karaoke"); });
   $("ytLoad").addEventListener("click", function () { loadYT($("ytLink").value); });
   $("ytLink").addEventListener("keydown", function (e) { if (e.key === "Enter") loadYT(this.value); });
   $("ytLink").addEventListener("paste", function () { var el = this; setTimeout(function () { if (ytId(el.value)) loadYT(el.value); }, 0); });
@@ -2604,11 +2668,11 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   document.querySelectorAll("[data-wa]").forEach(function (b) { b.addEventListener("click", function () {
     var url = location.href.split("#")[0].split("?")[0];
     var who = PF.cur ? PF.cur.name + ": " : "";
-    var text = who + L("Come sing with me on SurSangam 🎤 Karaoke, duets & Antakshari in Kannada and more:") + " " + url;
+    var text = who + L("Come sing with me on SurSangam 🎤 Karaoke, duets & Antakshari in every Indian language:") + " " + url;
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
   }); });
   $("pfShare").addEventListener("click", async function () {
-    var url = location.href.split("#")[0].split("?")[0], text = L("Come sing with me on SurSangam 🎤 Karaoke, duets & Antakshari in Kannada and more:");
+    var url = location.href.split("#")[0].split("?")[0], text = L("Come sing with me on SurSangam 🎤 Karaoke, duets & Antakshari in every Indian language:");
     try { if (navigator.share) { await navigator.share({ title: "SurSangam", text: text, url: url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
     try { await navigator.clipboard.writeText(text + " " + url); toast(L("Link copied. Paste it in WhatsApp to invite.")); } catch (e) { prompt("Copy this link:", url); }
   });
@@ -2836,10 +2900,10 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   }
   // ---------- Weekly challenge + leaderboard (v7; no schema change: entries carry a #SSyyyyWww tag in the title) ----------
   var CH_THEMES = [
-    ["Old Kannada film classics", "ಹಳೆಯ ಕನ್ನಡ ಚಿತ್ರಗೀತೆಗಳು"], ["Songs of the rain", "ಮಳೆಯ ಹಾಡುಗಳು"], ["Devotional and bhajans", "ಭಕ್ತಿಗೀತೆ ಮತ್ತು ಭಜನೆ"],
-    ["Love duets (sing either part)", "ಪ್ರೇಮ ಯುಗಳಗೀತೆ (ಯಾವುದೇ ಭಾಗ)"], ["Hits from the 90s", "90ರ ದಶಕದ ಹಿಟ್‌ಗಳು"], ["Lullabies and family songs", "ಜೋಗುಳ ಮತ್ತು ಕುಟುಂಬದ ಹಾಡುಗಳು"],
-    ["Bhavageethe and folk", "ಭಾವಗೀತೆ ಮತ್ತು ಜಾನಪದ"], ["Hindi evergreens", "ಹಿಂದಿ ಸದಾಬಹಾರ್ ಗೀತೆಗಳು"], ["Songs that make you dance", "ಕುಣಿಸುವ ಹಾಡುಗಳು"],
-    ["Patriotic songs", "ದೇಶಭಕ್ತಿ ಗೀತೆಗಳು"], ["Sad songs, sung with feeling", "ಭಾವಪೂರ್ಣ ವಿರಹ ಗೀತೆಗಳು"], ["Your favourite song ever", "ನಿಮ್ಮ ಅತ್ಯಂತ ಪ್ರಿಯ ಹಾಡು"]
+    ["Golden-era film classics, any language"], ["Songs of the rain"], ["Devotional songs and bhajans"],
+    ["Love duets (sing either part)"], ["Hits from the 90s"], ["Lullabies and family songs"],
+    ["Folk songs from your state"], ["Evergreen melodies"], ["Songs that make you dance"],
+    ["Patriotic songs"], ["Sad songs, sung with feeling"], ["Your favourite song ever"], ["A song in a language that isn't your own"]
   ];
   function chWeek(d) { // ISO week, local time
     d = new Date(d || Date.now()); var t = new Date(d.getFullYear(), d.getMonth(), d.getDate()), dn = (t.getDay() + 6) % 7;
@@ -2847,7 +2911,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     var w = 1 + Math.round(((t - j) / 864e5 - 3 + ((j.getDay() + 6) % 7)) / 7);
     var left = 7 - dn; return { y: y, w: w, tag: "#SS" + y + "W" + (w < 10 ? "0" : "") + w, left: left };
   }
-  function chTheme(c) { var th = CH_THEMES[(c.y * 53 + c.w) % CH_THEMES.length]; return LANG === "kn" ? th[1] : th[0]; }
+  function chTheme(c) { var th = CH_THEMES[(c.y * 53 + c.w) % CH_THEMES.length]; return th[0]; }
   function chStrip(t) { return String(t || "").replace(/\s*#SS\d{4}W\d{2}\b/g, "").trim(); }
   function chIsEntry(t) { return /#SS\d{4}W\d{2}\b/.test(t || ""); }
   function chRender() {
@@ -3189,7 +3253,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   // ---------- Antakshari (own tiny AudioContext for beeps; never touches the singing graph) ----------
   var AK_SETS = { en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""), kn: "ಅ ಆ ಇ ಈ ಉ ಎ ಒ ಕ ಗ ಚ ಜ ತ ದ ನ ಪ ಬ ಮ ಯ ರ ಲ ವ ಸ ಹ".split(" "), hi: "अ आ इ उ ए क ख ग च ज त द न प ब म य र ल व स ह".split(" ") };
   var AK_COL = ["#f7a21b", "#e0287a", "#ff8fc8", "#22b8b0"], AK_DEF = ["Team Saffron", "Team Magenta", "Team Lotus", "Team Peacock"];
-  var AK_SUR = ["Duet round: two members sing together", "Kannada only", "Old classics (before 1990)", "Sing only the tune, hum, no words"];
+  var AK_SUR = ["Duet round: two members sing together", "One language only (the group picks)", "Old classics (before 1990)", "Sing only the tune, hum, no words"];
   var G = { n: 2, names: AK_DEF.slice(), timer: 45, set: "en", goal: 20, sur: false, phase: "setup" };
   try { var akSaved = JSON.parse(localStorage.getItem("ss-anta") || "null"); if (akSaved && akSaved.names && akSaved.phase) G = akSaved; } catch (e) {}
   G.run = false; // a refresh resumes paused
