@@ -6,6 +6,12 @@ A karaoke studio that runs in the browser: load a song, turn on karaoke mode, si
 
 Live: https://dev-app007.github.io/SurSangam/
 
+## What's new (v8): premium motion
+- Cinematic splash with pulse rings, letter-by-letter shimmering headline, multilingual rotating "Sing in …" line, live equalizer.
+- Drifting aurora, floating music notes, film grain, cursor glow; cards reveal on scroll, tilt and spotlight under the pointer.
+- Shine, ripple and magnetic buttons; sliding tab indicator; spring sheets and toasts; score count-up with confetti for 85+ and on posting.
+- All effects pause while recording and respect "reduce motion".
+
 ## What's new (v7)
 - **Modern look**: cleaner dark theme, glass cards, Plus Jakarta Sans, violet-to-pink gradients, sleeker tab bar.
 - **For all of India**: English interface, songs in any language; Kannada-only toggle and content removed, challenge themes are language-neutral.

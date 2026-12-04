@@ -284,6 +284,102 @@
       .x-lb-s { color: #ffb547; }
       .x-bell-n, .x-tab-n { background: #ff4d8d; }
       ::selection { background: rgba(124,92,255,.45); }
+      /* ===== v8 luxury motion layer ===== */
+      @property --x-ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+      .x-fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+      .x-aurora { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(90px); opacity: .45; mix-blend-mode: screen; will-change: transform; }
+      .x-aurora.a1 { background: #7c5cff; top: -30vmax; left: -20vmax; animation: x-drift1 22s ease-in-out infinite alternate; }
+      .x-aurora.a2 { background: #ff4d8d; top: 10vmax; right: -30vmax; opacity: .32; animation: x-drift2 26s ease-in-out infinite alternate; }
+      .x-aurora.a3 { background: #ffb547; bottom: -40vmax; left: 10vmax; opacity: .18; animation: x-drift3 30s ease-in-out infinite alternate; }
+      @keyframes x-drift1 { to { transform: translate(18vmax, 12vmax) scale(1.15); } }
+      @keyframes x-drift2 { to { transform: translate(-16vmax, 10vmax) scale(.9); } }
+      @keyframes x-drift3 { to { transform: translate(12vmax, -14vmax) scale(1.2); } }
+      #xNotes { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .x-grain { position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: .06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: x-grain 1.2s steps(6) infinite; }
+      @keyframes x-grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+      body.is-rec .x-aurora, body.is-rec .x-grain { animation-play-state: paused; }
+      body.is-rec #xNotes { opacity: 0; }
+      /* Cinematic splash */
+      .x-splash { background: radial-gradient(60% 50% at 50% 45%, #1a1030 0%, #09090f 70%); }
+      .x-splash img { animation: x-splash-in 1s cubic-bezier(.2,.9,.2,1.2) both, x-float 4s 1s ease-in-out infinite; filter: drop-shadow(0 0 40px rgba(124,92,255,.7)); }
+      .x-splash::before { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); animation: x-ring 1.6s ease-out infinite; }
+      .x-splash::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; border: 1px solid rgba(255,77,141,.25); animation: x-ring 1.6s .5s ease-out infinite; }
+      @keyframes x-ring { from { transform: scale(.5); opacity: .9; } to { transform: scale(2.2); opacity: 0; } }
+      @keyframes x-splash-in { from { opacity: 0; transform: scale(.6) rotate(-8deg); filter: blur(12px); } to { opacity: 1; transform: none; } }
+      .x-splash p { opacity: 0; animation: x-rise .8s .5s cubic-bezier(.2,.8,.2,1) forwards; letter-spacing: .35em; text-transform: uppercase; font-size: 12px; }
+      .x-splash.is-gone { opacity: 0; transform: scale(1.08); filter: blur(10px); transition: opacity .7s, transform .7s, filter .7s; }
+      @keyframes x-rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+      /* Headline: per-letter rise + moving shimmer */
+      .x-home h1 { background-size: 220% 100%; animation: x-shimmer 6s linear infinite; }
+      .x-home h1 .x-ch-l { display: inline-block; opacity: 0; transform: translateY(.6em) rotate(6deg); filter: blur(8px); animation: x-letter .9s cubic-bezier(.2,.9,.2,1.1) forwards; background: inherit; -webkit-background-clip: text; background-clip: text; }
+      .x-home h1.is-split { background: none; animation: none; }
+      .x-home h1.is-split .x-ch-l { background: linear-gradient(110deg, #7c5cff, #ff4d8d 45%, #ffb547 70%, #7c5cff); background-size: 400% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: x-letter .9s cubic-bezier(.2,.9,.2,1.1) forwards, x-shimmer 6s linear infinite; }
+      @keyframes x-letter { to { opacity: 1; transform: none; filter: none; } }
+      @keyframes x-shimmer { from { background-position: 0% 50%; } to { background-position: 220% 50%; } }
+      .x-rot { display: inline-block; position: relative; min-width: 6ch; text-align: left; font-weight: 700; color: #fff; }
+      .x-rot b { display: inline-block; background: var(--x-grad); -webkit-background-clip: text; background-clip: text; color: transparent; animation: x-word-in .6s cubic-bezier(.2,.9,.2,1) both; }
+      .x-rot b.is-out { animation: x-word-out .4s ease-in both; }
+      @keyframes x-word-in { from { opacity: 0; transform: translateY(70%) rotateX(-70deg); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+      @keyframes x-word-out { to { opacity: 0; transform: translateY(-70%) rotateX(70deg); filter: blur(6px); } }
+      .x-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #d9d6ff; }
+      .x-eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #3dff9e; box-shadow: 0 0 10px #3dff9e; animation: x-blink 1.6s infinite; }
+      /* Hero logo halo + equalizer */
+      .x-home { position: relative; overflow: hidden; }
+      .x-home::before { content: ""; position: absolute; inset: -40% -20% auto; height: 80%; background: conic-gradient(from var(--x-ang), transparent 0 60%, rgba(124,92,255,.25), rgba(255,77,141,.25), transparent 85%); animation: x-spin 9s linear infinite; filter: blur(30px); pointer-events: none; z-index: -1; }
+      @keyframes x-spin { to { --x-ang: 360deg; } }
+      .x-eq { display: flex; gap: 4px; align-items: flex-end; height: 22px; margin: -4px 0 2px; }
+      .x-eq span { width: 4px; border-radius: 2px; background: var(--x-grad); animation: x-eq 1s ease-in-out infinite; }
+      .x-eq span:nth-child(2){animation-delay:-.2s}.x-eq span:nth-child(3){animation-delay:-.5s}.x-eq span:nth-child(4){animation-delay:-.7s}.x-eq span:nth-child(5){animation-delay:-.35s}.x-eq span:nth-child(6){animation-delay:-.9s}.x-eq span:nth-child(7){animation-delay:-.15s}
+      @keyframes x-eq { 0%,100% { height: 20%; } 50% { height: 100%; } }
+      /* Scroll reveal */
+      .x-rv { opacity: 0; transform: translateY(24px) scale(.98); filter: blur(6px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1), filter .8s; transition-delay: var(--d, 0s); }
+      .x-rv.is-in { opacity: 1; transform: none; filter: none; }
+      /* Spotlight + tilt cards */
+      .x-card { position: relative; transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s; }
+      .x-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.09), transparent 45%); }
+      .x-card.is-hot::after { opacity: 1; }
+      .x-card.is-hot { border-color: rgba(255,255,255,.16); box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 24px 60px rgba(0,0,0,.45), 0 0 40px rgba(124,92,255,.12); }
+      /* Animated gradient border for featured cards */
+      .x-ch, .x-home { border: 1px solid transparent; background-clip: padding-box; }
+      .x-ch::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--x-ang), #7c5cff, #ff4d8d, #ffb547, #7c5cff); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: x-spin 5s linear infinite; pointer-events: none; }
+      /* Buttons: shine sweep + ripple + magnetic */
+      .x-big, .x-btn { position: relative; overflow: hidden; isolation: isolate; }
+      .x-big::before { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); animation: x-shine 3.8s ease-in-out infinite; z-index: -1; }
+      @keyframes x-shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+      .x-big { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .3s, filter .2s; animation: x-breathe 3.2s ease-in-out infinite; }
+      @keyframes x-breathe { 0%,100% { box-shadow: 0 10px 30px rgba(124,92,255,.40); } 50% { box-shadow: 0 14px 44px rgba(255,77,141,.55); } }
+      .x-ripple { position: absolute; border-radius: 50%; transform: scale(0); background: rgba(255,255,255,.35); animation: x-rip .6s ease-out forwards; pointer-events: none; z-index: -1; }
+      @keyframes x-rip { to { transform: scale(4); opacity: 0; } }
+      /* Tab bar: sliding glow indicator + icon pop */
+      .x-tabs { isolation: isolate; }
+      .x-tab-ind { position: absolute; top: 6px; bottom: 6px; left: 0; border-radius: 18px; background: linear-gradient(135deg, rgba(124,92,255,.35), rgba(255,77,141,.25)); box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 8px 24px rgba(124,92,255,.35); transition: transform .5s cubic-bezier(.3,1.3,.4,1), width .5s cubic-bezier(.3,1.3,.4,1); z-index: -1; }
+      .x-tabs.has-ind button.is-on { background: transparent; box-shadow: none; }
+      .x-tabs button svg { transition: transform .4s cubic-bezier(.3,1.6,.4,1); }
+      .x-tabs button.is-on svg { transform: translateY(-2px) scale(1.15); }
+      /* View transitions */
+      .x-view.is-on { animation: x-view-in .55s cubic-bezier(.2,.8,.2,1); }
+      @keyframes x-view-in { from { opacity: 0; transform: translateY(14px) scale(.985); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+      /* Toast spring */
+      .x-toast { transition: transform .5s cubic-bezier(.3,1.4,.4,1), opacity .3s; }
+      /* Sheets slide up */
+      .x-sheet:not([hidden]) .x-sheet-in { animation: x-sheet .5s cubic-bezier(.2,.9,.2,1); }
+      @keyframes x-sheet { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+      .x-sheet { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+      /* Score reveal */
+      .x-score__big.is-pop { animation: x-pop .8s cubic-bezier(.2,1.4,.3,1) both, x-shimmer 4s linear infinite; background-size: 220% 100%; }
+      @keyframes x-pop { from { transform: scale(.4); opacity: 0; filter: blur(8px); } to { transform: none; opacity: 1; filter: none; } }
+      .x-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 70; }
+      /* Steps hover */
+      .x-steps li { transition: transform .3s cubic-bezier(.2,.8,.2,1), background .3s; }
+      .x-steps li:hover { transform: translateX(6px); background: rgba(255,255,255,.07); }
+      .x-num { transition: transform .4s cubic-bezier(.3,1.6,.4,1); } .x-steps li:hover .x-num { transform: rotate(-12deg) scale(1.12); }
+      /* Cursor glow (desktop) */
+      .x-cursor { position: fixed; left: 0; top: 0; width: 380px; height: 380px; margin: -190px 0 0 -190px; border-radius: 50%; background: radial-gradient(circle, rgba(124,92,255,.14), transparent 60%); pointer-events: none; z-index: 0; transition: opacity .3s; will-change: transform; }
+      @media (hover: none) { .x-cursor { display: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+        .x-rv { opacity: 1; transform: none; filter: none; } #xNotes, .x-grain, .x-cursor { display: none; }
+      }
     </style>
   </head>
   <body>
@@ -1009,7 +1105,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   function slug(s) { return (s || "song").replace(/[^\w\u0C80-\u0CFF-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40) || "song"; }
   function bindOut(input) { var o = input.parentNode.querySelector("output"); if (o) o.textContent = input.value; }
 
-  setTimeout(function () { $("splash").classList.add("is-gone"); }, 1100);
+  setTimeout(function () { $("splash").classList.add("is-gone"); }, 1500);
 
   // ---------- Tabs ----------
   function go(name) {
@@ -3033,7 +3129,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
       if (ins.error) { await CM.sb.storage.from("videos").remove([path]); throw ins.error; }
       if (picks.length) { var pv = await CM.sb.from("post_viewers").insert(picks.map(function (u) { return { post_id: pid, user_id: u }; })); if (pv.error) throw pv.error; }
       if ($("poCh").checked) S.chOn = false;
-      cmProg(1, "Posted! 🎉"); toast(L("Posted! 🎉"));
+      cmProg(1, "Posted! 🎉"); toast(L("Posted! 🎉")); try { window.ssConfetti && window.ssConfetti(); } catch (e) {}
       setTimeout(function () { $("postSheet").hidden = true; go("feed"); cmLoad(true); }, 700);
     } catch (e) { cmErr(e); $("poBar").hidden = true; }
     this.disabled = false; CM.busy = false;
@@ -3389,5 +3485,114 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   window.addEventListener("error", function () { toast("Something went wrong, but you can keep singing."); });
 })();
     </script>
-  </body>
+  <script>
+/* SurSangam v8 luxury motion layer: visual only. Pauses while recording; honors reduced motion. */
+(function () {
+  var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var b = document.body;
+  // Background: aurora + floating notes + grain + cursor glow
+  var fx = document.createElement("div"); fx.className = "x-fx"; fx.setAttribute("aria-hidden", "true");
+  fx.innerHTML = '<div class="x-aurora a1"></div><div class="x-aurora a2"></div><div class="x-aurora a3"></div><canvas id="xNotes"></canvas>';
+  b.prepend(fx);
+  var gr = document.createElement("div"); gr.className = "x-grain"; gr.setAttribute("aria-hidden", "true"); b.appendChild(gr);
+  if (fine && !RM) {
+    var cg = document.createElement("div"); cg.className = "x-cursor"; b.appendChild(cg);
+    addEventListener("pointermove", function (e) { cg.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)"; }, { passive: true });
+  }
+  // Floating notes canvas
+  var cv = document.getElementById("xNotes"), g = cv.getContext("2d"), P = [], W = 0, H = 0, DPR = Math.min(2, devicePixelRatio || 1);
+  var GL = ["♪", "♫", "♩", "♬", "✦", "·"];
+  function size() { W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); }
+  size(); addEventListener("resize", size);
+  var N = Math.round(Math.min(26, W / 18));
+  for (var i = 0; i < N; i++) P.push({ x: Math.random() * W, y: Math.random() * H, s: 10 + Math.random() * 16, v: .15 + Math.random() * .45, a: Math.random() * 6.28, o: .08 + Math.random() * .22, c: GL[i % GL.length], h: Math.random() < .5 ? "124,92,255" : (Math.random() < .5 ? "255,77,141" : "255,181,71") });
+  var run = !RM;
+  function tick() {
+    if (run && !b.classList.contains("is-rec") && !document.hidden) {
+      g.clearRect(0, 0, W, H);
+      for (var i = 0; i < P.length; i++) { var p = P[i]; p.y -= p.v; p.a += .01; p.x += Math.sin(p.a) * .3; if (p.y < -30) { p.y = H + 20; p.x = Math.random() * W; }
+        g.font = p.s + "px system-ui"; g.fillStyle = "rgba(" + p.h + "," + p.o + ")"; g.fillText(p.c, p.x, p.y); }
+    }
+    requestAnimationFrame(tick);
+  }
+  if (!RM) requestAnimationFrame(tick);
+  // Recording flag: watch the record bar so effects pause during a take
+  var rb = document.querySelector(".x-recbar");
+  if (rb && window.MutationObserver) new MutationObserver(function () { b.classList.toggle("is-rec", rb.classList.contains("is-on")); }).observe(rb, { attributes: true, attributeFilter: ["class"] });
+  // Headline split letters
+  var h1 = document.querySelector(".x-home h1");
+  if (h1 && !RM) { var t = h1.textContent; h1.textContent = ""; h1.setAttribute("aria-label", t); h1.classList.add("is-split");
+    t.split("").forEach(function (ch, i) { var s = document.createElement("span"); s.className = "x-ch-l"; s.setAttribute("aria-hidden", "true"); s.textContent = ch; s.style.animationDelay = (1.15 + i * .06) + "s, 0s"; h1.appendChild(s); }); }
+  // Eyebrow + equalizer + rotating language line
+  var home = document.querySelector(".x-home"), tag = document.querySelector(".x-home .x-tag");
+  if (home && h1) {
+    var eb = document.createElement("span"); eb.className = "x-eyebrow x-rv"; eb.innerHTML = "<i></i>Live karaoke studio"; home.insertBefore(eb, h1);
+    var eq = document.createElement("div"); eq.className = "x-eq"; eq.setAttribute("aria-hidden", "true"); eq.innerHTML = "<span></span><span></span><span></span><span></span><span></span><span></span><span></span>"; home.insertBefore(eq, h1);
+  }
+  if (tag) {
+    var langs = ["Hindi", "Tamil", "Telugu", "Bengali", "Marathi", "Punjabi", "Malayalam", "Gujarati", "Kannada", "Odia", "English"];
+    var line = document.createElement("p"); line.className = "x-tag"; line.style.marginTop = "-6px";
+    line.innerHTML = 'Sing in <span class="x-rot"><b>' + langs[0] + '</b></span>'; tag.after(line);
+    var rot = line.querySelector(".x-rot"), li = 0;
+    if (!RM) setInterval(function () { if (b.classList.contains("is-rec")) return; var old = rot.querySelector("b"); old.classList.add("is-out");
+      setTimeout(function () { li = (li + 1) % langs.length; rot.innerHTML = "<b>" + langs[li] + "</b>"; }, 380); }, 2200);
+  }
+  // Scroll reveal for cards and list rows (including ones added later)
+  var io = ("IntersectionObserver" in window) && !RM ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }); }, { threshold: .08 }) : null;
+  function reveal(root) { if (!io) return; (root.querySelectorAll ? root : document).querySelectorAll(".x-card, .x-steps li, .x-lb-r, .x-ad-u, .x-eyebrow").forEach(function (el, i) { if (el.dataset.rv || el.closest(".x-more") || el.closest(".x-sheet")) return; el.dataset.rv = 1; el.classList.add("x-rv"); el.style.setProperty("--d", Math.min(i, 6) * 0.06 + "s"); io.observe(el); }); }
+  reveal(document);
+  if (window.MutationObserver) new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.matches && n.matches(".x-card")) reveal(n.parentNode); else reveal(n); } }); }); }).observe(document.querySelector("main") || b, { childList: true, subtree: true });
+  // Re-reveal when switching tabs
+  document.querySelectorAll("[data-go]").forEach(function (btn) { btn.addEventListener("click", function () { if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {} }); });
+  // Spotlight + gentle 3D tilt (pointer devices)
+  if (fine && !RM) {
+    document.addEventListener("pointermove", function (e) {
+      var c = e.target.closest && e.target.closest(".x-card"); document.querySelectorAll(".x-card.is-hot").forEach(function (o) { if (o !== c) { o.classList.remove("is-hot"); o.style.transform = ""; } });
+      if (!c || c.closest(".x-sheet") || c.querySelector(".x-stage, video, canvas, iframe")) return;
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty("--mx", x * 100 + "%"); c.style.setProperty("--my", y * 100 + "%"); c.classList.add("is-hot");
+      c.style.transform = "perspective(900px) rotateX(" + ((.5 - y) * 4).toFixed(2) + "deg) rotateY(" + ((x - .5) * 5).toFixed(2) + "deg) translateY(-2px)";
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { document.querySelectorAll(".x-card.is-hot").forEach(function (o) { o.classList.remove("is-hot"); o.style.transform = ""; }); });
+    // Magnetic primary buttons
+    document.querySelectorAll(".x-big").forEach(function (bt) {
+      bt.addEventListener("pointermove", function (e) { var r = bt.getBoundingClientRect(); bt.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .12).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * .2).toFixed(1) + "px)"; });
+      bt.addEventListener("pointerleave", function () { bt.style.transform = ""; });
+    });
+  }
+  // Ripple on every button tap
+  document.addEventListener("pointerdown", function (e) {
+    var bt = e.target.closest && e.target.closest(".x-btn, .x-big, .x-tabs button"); if (!bt || RM) return;
+    var r = bt.getBoundingClientRect(), d = Math.max(r.width, r.height), s = document.createElement("span");
+    s.className = "x-ripple"; s.style.width = s.style.height = d + "px"; s.style.left = (e.clientX - r.left - d / 2) + "px"; s.style.top = (e.clientY - r.top - d / 2) + "px";
+    if (getComputedStyle(bt).position === "static") bt.style.position = "relative"; bt.style.overflow = "hidden";
+    bt.appendChild(s); setTimeout(function () { s.remove(); }, 650);
+  }, { passive: true });
+  // Sliding tab indicator
+  var tabs = document.querySelector(".x-tabs");
+  if (tabs) {
+    var ind = document.createElement("i"); ind.className = "x-tab-ind"; ind.setAttribute("aria-hidden", "true"); tabs.appendChild(ind); tabs.classList.add("has-ind");
+    function place() { var on = tabs.querySelector("button.is-on"); if (!on) return; ind.style.width = on.offsetWidth + "px"; ind.style.transform = "translateX(" + on.offsetLeft + "px)"; }
+    new MutationObserver(place).observe(tabs, { attributes: true, subtree: true, attributeFilter: ["class"] }); addEventListener("resize", place); setTimeout(place, 50);
+  }
+  // Score reveal: count up + confetti for great scores
+  var sb = document.getElementById("scoreBox");
+  function confetti() {
+    if (RM) return; var c = document.createElement("canvas"); c.className = "x-confetti"; c.width = innerWidth; c.height = innerHeight; b.appendChild(c);
+    var k = c.getContext("2d"), cols = ["#7c5cff", "#ff4d8d", "#ffb547", "#3dff9e", "#ffffff"], ps = [];
+    for (var i = 0; i < 140; i++) ps.push({ x: innerWidth / 2, y: innerHeight * .45, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, r: 3 + Math.random() * 5, c: cols[i % 5], a: Math.random() * 6, va: (Math.random() - .5) * .4 });
+    var f = 0; (function fr() { k.clearRect(0, 0, c.width, c.height); ps.forEach(function (p) { p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += p.va; k.save(); k.translate(p.x, p.y); k.rotate(p.a); k.fillStyle = p.c; k.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); k.restore(); }); if (++f < 120) requestAnimationFrame(fr); else c.remove(); })();
+  }
+  if (sb && window.MutationObserver) new MutationObserver(function () {
+    var big = sb.querySelector(".x-score__big"); if (!big || big.dataset.pop) return; big.dataset.pop = 1; big.classList.add("is-pop");
+    var m = /(\d+)/.exec(big.textContent); if (!m || RM) return; var tgt = +m[1], n = 0, st = performance.now();
+    (function up(t) { var p = Math.min(1, (t - st) / 1100); n = Math.round(tgt * (1 - Math.pow(1 - p, 3))); big.textContent = "♪ " + n; if (p < 1) requestAnimationFrame(up); })(st);
+    if (tgt >= 85) setTimeout(confetti, 400);
+  }).observe(sb, { childList: true });
+  window.ssConfetti = confetti;
+})();
+</script>
+
+</body>
 </html>
