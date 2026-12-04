@@ -518,7 +518,7 @@
             <div class="x-src" id="ytSrc" hidden>
               <div class="x-row" hidden><input class="x-input x-grow" id="ytQuery" style="width:auto" placeholder="Song or singer" data-i18n-ph="ytQueryPh" /><button class="x-btn is-on" type="button" id="ytFind" data-i18n="ytFind">Find karaoke</button></div>
               <div class="x-chips" id="ytChips"></div>
-              <div class="x-row"><input class="x-input x-grow" id="ytLink" style="width:auto" inputmode="url" placeholder="Paste YouTube link" data-i18n-ph="ytLinkPh" /><button class="x-btn" type="button" id="ytLoad" data-i18n="ytLoad">Load</button></div>
+              <div class="x-row"><input class="x-input x-grow" id="ytLink" style="width:auto" inputmode="url" placeholder="Paste YouTube link" data-i18n-ph="ytLinkPh" /><button class="x-btn" type="button" id="ytPaste" title="Paste from clipboard">📋 Paste</button><button class="x-btn is-on" type="button" id="ytLoad" data-i18n="ytLoad">Load</button></div>
               <p class="x-muted" id="ytName" data-i18n="ytNone">No video loaded. Paste a YouTube karaoke link here.</p>
               <div class="x-hint" id="ytErr" hidden><span data-i18n="ytBlocked">This video blocks embedding, try another karaoke version</span> <a class="x-btn" id="ytOpen" target="_blank" rel="noopener" data-i18n="ytOpen">Open on YouTube</a></div>
               <p class="x-hint" data-i18n="ytSpeaker">Play the song through your phone speaker (not headphones) so the music is recorded with your voice</p>
@@ -2065,6 +2065,12 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   $("ytFind").addEventListener("click", function () { ytSearch($("ytQuery").value || "karaoke"); });
   $("ytQuery").addEventListener("keydown", function (e) { if (e.key === "Enter") ytSearch(this.value || "karaoke"); });
   $("ytLoad").addEventListener("click", function () { loadYT($("ytLink").value); });
+  $("ytPaste").addEventListener("click", function () {
+    if (!(navigator.clipboard && navigator.clipboard.readText)) { $("ytLink").focus(); return toast("Long-press the box and tap Paste."); }
+    navigator.clipboard.readText().then(function (t) { $("ytLink").value = (t || "").trim(); if (ytId(t)) loadYT(t); else toast("Copy a YouTube link first."); })
+      .catch(function () { $("ytLink").focus(); toast("Long-press the box and tap Paste."); });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && Y.on && !Y.id && !S.recording) { var el = $("ytLink"); el.scrollIntoView({ block: "center", behavior: "smooth" }); try { el.focus({ preventScroll: true }); } catch (x) {} } });
   $("ytLink").addEventListener("keydown", function (e) { if (e.key === "Enter") loadYT(this.value); });
   $("ytLink").addEventListener("paste", function () { var el = this; setTimeout(function () { if (ytId(el.value)) loadYT(el.value); }, 0); });
   function ytError() { $("ytErr").hidden = false; $("ytOpen").href = "https://www.youtube.com/watch?v=" + Y.id; }
