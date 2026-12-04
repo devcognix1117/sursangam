@@ -380,6 +380,25 @@
         *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
         .x-rv { opacity: 1; transform: none; filter: none; } #xNotes, .x-grain, .x-cursor { display: none; }
       }
+      /* ===== v8.1 compact studio layout ===== */
+      #v-sing { gap: 12px; }
+      .x-sl, .x-sr { display: grid; gap: 12px; min-width: 0; align-content: start; }
+      #v-sing .x-stage { width: min(100%, 340px, calc(50svh * 9 / 16)); }
+      #v-sing .x-more > summary { font-size: 15px; line-height: 1.35; }
+      @media (max-width: 420px) { .x-tabs button span { font-size: 9.5px; letter-spacing: -0.01em; } }
+      #v-sing .x-card { padding: 16px; gap: 10px; }
+      #v-sing .x-card h2 { font-size: 17px; }
+      #v-sing .x-sr > .x-card { transition-delay: 0s; }
+      @media (min-width: 900px) {
+        .page:has(#v-sing.is-on) { max-width: 1080px; }
+        #v-sing.is-on { grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: start; }
+        #v-sing .x-sl { position: sticky; top: 84px; }
+        #v-sing .x-stage { width: min(400px, calc((100vh - 210px) * 9 / 16)); margin: 0; }
+        #v-sing .x-yt { width: min(400px, calc((100vh - 210px) * 9 / 16)); }
+        #v-sing .x-sr { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+        #v-sing .x-sr > #duetBar, #v-sing .x-sr > #recCard, #v-sing .x-sr > #resultCard, #v-sing .x-sr > #edCard, #v-sing .x-sr > .x-card:last-child { grid-column: 1 / -1; }
+        #v-sing #duetBar { order: -2; }
+      }
     </style>
   </head>
   <body>
@@ -463,6 +482,7 @@
 
         <!-- SING -->
         <section class="x-view" id="v-sing" aria-label="Sing">
+          <div class="x-sl">
           <div class="x-yt" id="ytBox" hidden><div id="ytHost"><div id="ytPlayer"></div></div></div>
           <div class="x-stage">
             <canvas id="stage" width="720" height="1280" aria-label="Video preview"></canvas>
@@ -470,6 +490,7 @@
             <button class="x-camtog" id="camTog" type="button" aria-label="Camera on or off">📷</button>
             <div class="x-recbar" id="recbar"><i></i><span id="recTime">00:00</span></div>
           </div>
+          </div><div class="x-sr">
           <div class="x-card" id="duetBar" hidden>
             <p><span class="x-badge" data-i18n="duet">Duet</span> <span class="x-muted" id="duetMode"></span></p>
             <div class="x-slider" id="alignRow" hidden><span data-i18n="align">Align (ms)</span><input type="range" id="duetAlign" min="-500" max="500" step="10" value="0" /><output>0</output></div>
@@ -669,6 +690,7 @@
             <p class="x-hint" data-i18n="phones">🎧 Use headphones: the music stays out of your mic and your recording sounds clean.</p>
           </div>
             </details>
+          </div>
           </div>
         </section>
 
